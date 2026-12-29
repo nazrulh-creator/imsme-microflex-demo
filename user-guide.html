@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CGC Digital · imSME MicroFlex — User Guide</title>
+<style>
+  :root{
+    --cgc-green:#003A70;--deep-green:#002A52;--bright-green:#4B6EEC;--ink-navy:#003A70;
+    --risk-low:#1B8A5A;--risk-low-med:#7CB342;--risk-med:#F4B400;--risk-med-high:#E8730C;--risk-high:#C5221F;
+    --ink:#1F2A2E;--slate:#5A6B70;--line:#D9E1E0;--canvas:#F4F7F6;--white:#fff;--amber:#C4690D;
+    --font:Calibri,"Segoe UI",system-ui,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--canvas);font-size:15px;line-height:1.6}
+  .layout{display:flex;max-width:1240px;margin:0 auto;gap:0}
+  /* sidebar TOC */
+  aside{width:280px;flex:0 0 280px;position:sticky;top:0;align-self:flex-start;height:100vh;overflow-y:auto;
+    background:var(--white);border-right:1px solid var(--line);padding:18px 14px}
+  aside .brand{font-weight:800;color:var(--cgc-green);font-size:15px;margin-bottom:2px}
+  aside .sub{color:var(--slate);font-size:12px;margin-bottom:14px}
+  aside nav a{display:block;color:var(--ink);text-decoration:none;font-size:13.5px;padding:5px 8px;border-radius:6px}
+  aside nav a:hover{background:#EFF6FF;color:var(--deep-green)}
+  aside nav a.idx{padding-left:20px;color:var(--slate);font-size:12.5px}
+  aside .grp{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--slate);margin:14px 8px 4px;font-weight:700}
+  main{flex:1;min-width:0;padding:30px 36px 100px}
+  /* cover */
+  .cover{background:linear-gradient(120deg,var(--cgc-green),var(--bright-green));color:#fff;border-radius:14px;padding:30px 34px;margin-bottom:28px}
+  .cover h1{margin:0 0 6px;font-size:30px}
+  .cover p{margin:0;opacity:.95;max-width:760px}
+  .cover .tag{display:inline-block;margin-top:12px;background:rgba(255,255,255,.2);border-radius:8px;padding:4px 12px;font-size:12.5px}
+  section{scroll-margin-top:14px;margin-bottom:30px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  section h2{color:var(--ink-navy);font-size:23px;margin:18px 0 4px}
+  section h3{color:var(--ink-navy);font-size:17px;margin:20px 0 6px}
+  .anchor-id{font-size:11px;color:var(--slate);font-family:ui-monospace,Menlo,monospace;background:#EFF6FF;border-radius:5px;padding:1px 7px;margin-left:8px;vertical-align:3px;font-weight:600}
+  .lead{color:var(--slate);font-size:15.5px}
+  ol.steps{counter-reset:step;list-style:none;padding-left:0}
+  ol.steps>li{position:relative;padding:6px 0 10px 42px;border-left:2px solid var(--line);margin-left:14px}
+  ol.steps>li::before{counter-increment:step;content:counter(step);position:absolute;left:-15px;top:6px;
+    width:28px;height:28px;border-radius:50%;background:var(--cgc-green);color:#fff;text-align:center;line-height:28px;font-weight:700;font-size:13px}
+  ol.steps>li b{color:var(--ink-navy)}
+  .note{background:#EFF6FF;border:1px solid #BFDBFE;border-left:5px solid var(--cgc-green);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
+  .warn{background:#FDF3E2;border:1px solid #F0D9A8;border-left:5px solid var(--amber);border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:var(--ink-navy);color:#fff;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+  code{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;background:#EFF6FF;padding:1px 5px;border-radius:4px}
+  .pill{display:inline-block;border-radius:12px;padding:1px 9px;color:#fff;font-size:12px;font-weight:700}
+  .fig{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:14px;margin:14px 0}
+  .fig .cap{font-size:12.5px;color:var(--slate);margin-bottom:6px;font-weight:600}
+  .legend{font-size:12.5px;color:var(--slate)}
+  .swatch{display:inline-block;width:11px;height:11px;border-radius:2px;vertical-align:0;margin-right:4px}
+  svg{max-width:100%;height:auto;display:block}
+  /* flowchart node text */
+  .fc-txt{font:600 12px var(--font);fill:#1F2A2E}
+  .fc-sub{font:400 10.5px var(--font);fill:#5A6B70}
+  .fc-code{font:700 10px ui-monospace,Menlo,monospace;fill:#fff}
+  .fc-edge{font:600 10px var(--font);fill:#5A6B70}
+  /* print-only contents page (hidden on screen) */
+  .print-toc{display:none}
+  /* ---------- A4 print / PDF layout ---------- */
+  @media print{
+    @page{size:A4;margin:16mm 15mm}
+    body{background:#fff;font-size:10.5pt;line-height:1.5}
+    .layout{display:block;max-width:none}
+    aside{display:none}
+    main{padding:0}
+    .cover{break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .print-toc{display:block;break-after:page}
+    .print-toc h2{color:var(--ink-navy);font-size:20px;margin:0 0 10px}
+    .print-toc ol{columns:2;column-gap:26px;font-size:12px;padding-left:18px}
+    .print-toc a{color:var(--ink);text-decoration:none}
+    section{break-before:page;border-bottom:none}
+    section#guide-top{break-before:auto}
+    .fig,table,ol.steps>li,tr{break-inside:avoid}
+    h2,h3{break-after:avoid}
+    .note,.warn{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    th,.pill,.swatch,.cover,.fig svg [fill]{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .anchor-id{display:none}
+    a[href^="#"]{color:var(--ink);text-decoration:none}
+    svg{max-height:235mm}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">CGC Digital</div>
+  <div class="sub">imSME MicroFlex<br>User Guide · v3.8</div>
+  <a href="imSME_MicroFlex_User_Guide_A4.pdf" download
+     style="display:inline-block;margin:0 0 12px;background:var(--cgc-green);color:#fff;text-decoration:none;border-radius:6px;padding:6px 11px;font-size:12.5px;font-weight:600">⬇ Download A4 PDF</a>
+  <nav>
+    <a href="#guide-top">Overview &amp; how to use this guide</a>
+    <a href="#guide-about">About — objectives, strategy &amp; limitations</a>
+    <div class="grp">Getting started</div>
+    <a href="#guide-environments">1 · Live and Test environments</a>
+    <a href="#guide-help">2 · In-app help &amp; this guide</a>
+    <div class="grp">Core process flows</div>
+    <a href="#guide-flow">3 · End-to-end decision flow</a>
+    <a href="#guide-assess">4 · Submitting an assessment</a>
+    <a href="#guide-decision">5 · Reading a decision</a>
+    <a href="#guide-decisions">6 · The decision register</a>
+    <a href="#guide-review">7 · Human review &amp; escalation</a>
+    <div class="grp">Models &amp; configuration</div>
+    <a href="#guide-models">8 · Model registry</a>
+    <a href="#guide-variables">9 · Variable dictionary</a>
+    <a href="#guide-config">10 · Decision &amp; cutoff config</a>
+    <a href="#guide-governance">11 · Enabling automated reject</a>
+    <div class="grp">Demonstration &amp; analysis</div>
+    <a href="#guide-demo">12 · Demonstration mode</a>
+    <a href="#guide-dispersion">13 · Model opinion &amp; dispersion</a>
+    <a href="#guide-cost">14 · Cost-sensitive policy simulator</a>
+    <a href="#guide-maintenance">15 · Model maintenance</a>
+    <a href="#guide-calibration">16 · Calibration (governed)</a>
+    <a href="#guide-rejectinf">17 · Reject inference (governed)</a>
+    <div class="grp">Oversight</div>
+    <a href="#guide-explain">18 · Explainability</a>
+    <a href="#guide-audit">19 · Audit trace</a>
+    <a href="#guide-errors">20 · Reporting an error</a>
+    <div class="grp">imSME MicroFlex scheme</div>
+    <a href="#guide-guarantee">21 · Guarantee-eligibility &amp; routing</a>
+    <a href="#guide-ec">22 · Standardised eligibility &amp; conduct</a>
+    <a href="#guide-scheme">23 · Scheme settings (governed)</a>
+    <a href="#guide-programmes">24 · Programmes, partners &amp; risk controls</a>
+    <a href="#guide-economics">24a · Guarantee economics (Journey 1)</a>
+    <a href="#guide-fee">25 · Guarantee fee schedule</a>
+    <a href="#guide-boundary">26 · Money-layer boundary &amp; export</a>
+    <a href="#guide-posture">27 · Go-live posture</a>
+    <a href="#guide-rbac">28 · Access control (roles)</a>
+    <a href="#guide-charts">29 · Operator charts</a>
+    <a href="#guide-learning">30 · Learning resources</a>
+    <a href="#guide-raroc">31 · RAROC &amp; pricing viability</a>
+    <div class="grp">Reference</div>
+    <a href="#guide-index" class="idx">Flowchart node index</a>
+    <a href="#guide-glossary" class="idx">Glossary</a>
+  </nav>
+</aside>
+
+<main>
+<!-- ============ OVERVIEW ============ -->
+<section id="guide-top">
+  <div class="cover">
+    <h1>imSME MicroFlex — User Guide</h1>
+    <p>A step-by-step, illustrated walkthrough of every process flow in the engine, with standard indexed
+    decision flowcharts. Each section has a stable anchor so the app can open the right part of this guide
+    directly from the screen you are on.</p>
+    <span class="tag">Guarantee-first · eligibility &amp; smart routing · human-on-the-loop · fully auditable</span>
+    <div style="margin-top:10px;font-size:12.5px;opacity:.85">User Guide v3.8 · engine v0.30.0 (imSME MicroFlex)</div>
+  </div>
+
+  <!-- ============ PREAMBLE: objectives, strategy, limitations ============ -->
+  <section id="guide-about" style="margin-top:10px">
+    <h2>About this engine — objectives, strategy &amp; current limitations <span class="anchor-id">#guide-about</span></h2>
+    <div style="margin:2px 0 10px;display:flex;align-items:center;gap:8px" title="Powered by MOSAIC — Digital Intelligence Platform"><span style="font:700 11px/1 Arial,Helvetica,sans-serif;letter-spacing:.5px;color:#2E8B45">Powered by</span><svg width="150" height="46" style="width:150px;height:46px" viewBox="0 0 182 56" role="img" aria-label="MOSAIC Digital Intelligence Platform" fill="#2E8B45" xmlns="http://www.w3.org/2000/svg"><text x="2" y="31" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="800" letter-spacing="0.5">M</text><g><circle cx="45.50" cy="9.50" r="1.7"/><circle cx="49.71" cy="10.34" r="1.7"/><circle cx="53.28" cy="12.72" r="1.7"/><circle cx="55.66" cy="16.29" r="1.7"/><circle cx="56.50" cy="20.50" r="1.7"/><circle cx="55.66" cy="24.71" r="1.7"/><circle cx="53.28" cy="28.28" r="1.7"/><circle cx="49.71" cy="30.66" r="1.7"/><circle cx="45.50" cy="31.50" r="1.7"/><circle cx="41.29" cy="30.66" r="1.7"/><circle cx="37.72" cy="28.28" r="1.7"/><circle cx="35.34" cy="24.71" r="1.7"/><circle cx="34.50" cy="20.50" r="1.7"/><circle cx="35.34" cy="16.29" r="1.7"/><circle cx="37.72" cy="12.72" r="1.7"/><circle cx="41.29" cy="10.34" r="1.7"/><circle cx="45.50" cy="14.50" r="1.25"/><circle cx="49.36" cy="15.90" r="1.25"/><circle cx="51.41" cy="19.46" r="1.25"/><circle cx="50.70" cy="23.50" r="1.25"/><circle cx="47.55" cy="26.14" r="1.25"/><circle cx="43.45" cy="26.14" r="1.25"/><circle cx="40.30" cy="23.50" r="1.25"/><circle cx="39.59" cy="19.46" r="1.25"/><circle cx="41.64" cy="15.90" r="1.25"/></g><text x="58" y="31" font-family="Arial,Helvetica,sans-serif" font-size="34" font-weight="800" letter-spacing="0.5">SAIC</text><text x="3" y="50" font-family="Arial,Helvetica,sans-serif" font-size="12.5" font-weight="700" letter-spacing="0.3">Digital Intelligence Platform</text></svg></div>
+    <p class="lead">Read this first. It frames <em>what</em> the engine is for, <em>how</em> it is built, and — just as
+    importantly — <em>what it does not yet do</em>, so every section that follows is read in the right context.</p>
+
+    <h3>Key objectives</h3>
+    <ul>
+      <li><b>Operationalise the imSME MicroFlex scheme</b> — a guarantee-first micro-financing programme for Malaysian
+        MSMEs, run by CGC Digital.</li>
+      <li><b>Decide and route, not lend.</b> For each application the engine produces a probability of default (PD),
+        tests <b>guarantee-eligibility</b> against a <b>governed eligible-PD ceiling</b> and standardised eligibility
+        criteria, then <b>smart-routes</b> the case: <b>Journey 1</b> to a best-fit guarantee-backed financier, or
+        <b>Journey 2</b> to non-guarantee options — <b>the customer is never simply dropped</b>. The partner
+        underwrites, approves and disburses.</li>
+      <li><b>Price the risk</b> with a governed guarantee-fee <em>quote</em>, and surface the economics
+        (expected loss / fee / net value and RAROC) so the scheme is run on evidence.</li>
+      <li><b>Stay transparent and accountable</b> — every decision is explainable, recorded in an append-only,
+        hash-chained audit trail, and <b>human-on-the-loop</b> rather than a black box.</li>
+    </ul>
+
+    <h3>Broad implementation strategy</h3>
+    <ul>
+      <li><b>Governed configuration, not code.</b> Scheme thresholds (incl. the eligible-PD ceiling), models,
+        calibrations and fee parameters are governed choices — editable under dual control, versioned and audited —
+        not hard-coded.</li>
+      <li><b>Ringfenced LIVE / TEST.</b> Real decisions run in LIVE and stay clean; a TEST sandbox holds
+        demonstration, challenger models and exploration. Data never crosses.</li>
+      <li><b>Ensemble decisioning.</b> WOE logistic-regression PD models are the anchor and carry decision weight via a
+        confidence-weighted blend; ML and EBM (glassbox) models run as <b>shadow challengers at zero weight</b> for
+        consensus and lift testing.</li>
+      <li><b>Default-safe and additive.</b> Charts and explainability augment — never replace — the underlying data
+        tables; new capabilities ship behind governed switches so existing behaviour is unchanged until activated.</li>
+      <li><b>A deliberate money-layer boundary.</b> The engine holds no funds and moves no money; it emits a
+        guarantee-instruction for an external settlement layer to act on.</li>
+    </ul>
+
+    <h3>Current limitations (read honestly)</h3>
+    <ul>
+      <li><b>Pre-production decision-support.</b> The default posture is <b>advisory</b>: eligibility criteria and the
+        PD ceiling are surfaced but do not gate, and automated reject is off, until a governed go-live switch enforces
+        them.</li>
+      <li><b>Models pending validation.</b> This is an initial policy build — the PD outcome horizon, some feature
+        definitions and the cutoff ladder are open items; calibration to live portfolio data, the guarantee-fee
+        schedule and the capital / RAROC inputs are <b>governed assumptions not yet validated</b> against realised
+        experience.</li>
+      <li><b>ML / EBM not in production.</b> ML and EBM models are shadow-only; there is no promotion-to-production
+        path yet (only the regression models carry decision weight).</li>
+      <li><b>Access &amp; hardening.</b> Production authentication is not built (role control is an opt-in scaffold to
+        be replaced by a deployment identity provider); the API documentation is openly viewable.</li>
+      <li><b>Money layer &amp; owners.</b> Fee collection, surplus sharing, refunds and reserve accounting are out of
+        the engine by design, and their named owners are to be confirmed at RMC sign-off.</li>
+      <li><b>Source-registry checks.</b> External validation (e.g. SSM / e-PLKS) is design intent; the eligibility
+        check currently trusts the supplied fields.</li>
+      <li><b>Reference deployment.</b> The hosted build runs on ephemeral storage for demonstration; it is not a system
+        of record for live lending.</li>
+    </ul>
+    <p class="muted">In short: the engine is a <b>complete, governed decisioning-and-routing platform</b> whose
+    pricing is specified-but-not-yet-validated and whose cash-movement is deliberately delegated to a named-but-
+    unconfirmed external system — exactly the boundary a decisioning engine should hold.</p>
+  </section>
+
+  <!-- print-only contents page (A4 PDF) -->
+  <nav class="print-toc">
+    <h2>Contents</h2>
+    <ol>
+      <li>Live and Test environments</li>
+      <li>In-app help &amp; this guide</li>
+      <li>End-to-end decision flow (FC-1)</li>
+      <li>Submitting an assessment</li>
+      <li>Reading a decision</li>
+      <li>The decision register</li>
+      <li>Human review &amp; escalation (FC-2)</li>
+      <li>Model registry (FC-4)</li>
+      <li>Variable dictionary</li>
+      <li>Decision &amp; cutoff configuration</li>
+      <li>Enabling automated reject (FC-3)</li>
+      <li>Demonstration mode</li>
+      <li>Model opinion &amp; dispersion</li>
+      <li>Cost-sensitive policy simulator</li>
+      <li>Model maintenance</li>
+      <li>Calibration (governed)</li>
+      <li>Reject inference (governed)</li>
+      <li>Explainability</li>
+      <li>Audit trace</li>
+      <li>Reporting an error</li>
+      <li>Guarantee-eligibility &amp; smart routing</li>
+      <li>Standardised eligibility criteria &amp; conduct</li>
+      <li>Scheme settings (governed parameters)</li>
+      <li>Programmes, partners &amp; risk controls</li>
+      <li>Guarantee fee schedule (governed)</li>
+      <li>Money-layer boundary &amp; the guarantee-instruction</li>
+      <li>Go-live posture (advisory vs enforced)</li>
+      <li>Access control (opt-in roles)</li>
+      <li>Operator charts (visualization)</li>
+      <li>Flowchart node index &amp; glossary</li>
+    </ol>
+  </nav>
+  <p class="lead">This guide is written for the people who operate the engine — credit officers, model owners,
+  validators, approvers and administrators. It assumes no prior training: every flow is broken into numbered
+  steps and drawn as a flowchart using standard symbols.</p>
+  <div class="purpose-banner" style="margin:14px 0">
+    <h1>New in imSME MicroFlex (v0.9.0)</h1>
+    <p>The engine is now a guarantee-first micro-financing <strong>decisioning <em>and routing</em></strong>
+    platform. Alongside the PD decision it determines <strong>guarantee-eligibility</strong> and
+    <strong>smart-routes</strong> each case to a best-fit financier — and it never simply rejects a customer.
+    The scheme's thresholds (including the <strong>eligible-PD ceiling</strong>) are <strong>governed
+    parameters</strong>, not hardcoded. See <a href="#guide-guarantee">§21</a> guarantee &amp; routing,
+    <a href="#guide-ec">§22</a> eligibility criteria, <a href="#guide-scheme">§23</a> scheme settings, and
+    <a href="#guide-programmes">§24</a> programmes &amp; risk controls.</p>
+  </div>
+  <div class="fig">
+    <div class="cap">Standard flowchart symbols used throughout this guide</div>
+    <svg viewBox="0 0 760 90" role="img" aria-label="Legend of flowchart symbols">
+      <ellipse cx="60" cy="45" rx="52" ry="22" fill="#EFF6FF" stroke="#003A70" stroke-width="2"/>
+      <text x="60" y="49" text-anchor="middle" class="fc-txt">Terminator</text>
+      <rect x="170" y="23" width="120" height="44" rx="6" fill="#fff" stroke="#003A70" stroke-width="2"/>
+      <text x="230" y="49" text-anchor="middle" class="fc-txt">Process</text>
+      <polygon points="400,23 460,45 400,67 340,45" fill="#FFF6E5" stroke="#E8730C" stroke-width="2"/>
+      <text x="400" y="49" text-anchor="middle" class="fc-txt">Decision</text>
+      <polygon points="540,23 660,23 640,67 520,67" fill="#EFF6FF" stroke="#5A6B70" stroke-width="2"/>
+      <text x="590" y="49" text-anchor="middle" class="fc-txt">Input / output</text>
+      <text x="700" y="40" class="fc-code" fill="#003A70">G1</text>
+      <text x="690" y="60" class="fc-sub">node index</text>
+    </svg>
+  </div>
+  <table>
+    <tr><th>Risk band</th><th>PD range</th><th>Colour</th></tr>
+    <tr><td>Low</td><td>0% – &lt;5%</td><td><span class="swatch" style="background:var(--risk-low)"></span>green</td></tr>
+    <tr><td>Low-Medium</td><td>5% – &lt;10%</td><td><span class="swatch" style="background:var(--risk-low-med)"></span>light green</td></tr>
+    <tr><td>Medium</td><td>10% – &lt;15%</td><td><span class="swatch" style="background:var(--risk-med)"></span>amber</td></tr>
+    <tr><td>Medium-High</td><td>15% – &lt;25%</td><td><span class="swatch" style="background:var(--risk-med-high)"></span>orange</td></tr>
+    <tr><td>High</td><td>≥ 25%</td><td><span class="swatch" style="background:var(--risk-high)"></span>red</td></tr>
+  </table>
+</section>
+
+<!-- ============ 1 ENVIRONMENTS ============ -->
+<section id="guide-environments">
+  <h2>1 · Live and Test environments <span class="anchor-id">#guide-environments</span></h2>
+  <p>The engine runs two ringfenced environments. Always check which one you are in before acting — the
+  colour of the top bar tells you instantly.</p>
+  <table>
+    <tr><th>Environment</th><th>What it is</th><th>Visual cue</th></tr>
+    <tr><td><span class="pill" style="background:var(--cgc-green)">LIVE</span></td>
+      <td>Real guarantee decisions. Kept clean; only the production models drive outcomes.</td>
+      <td>Green top bar, no watermark.</td></tr>
+    <tr><td><span class="pill" style="background:var(--amber)">TEST</span></td>
+      <td>A ringfenced sandbox for demonstration, challenger models and exploration. Separate database and audit chain.</td>
+      <td>Amber top bar, striped ribbon, corner watermark, <code>TEST-</code> application IDs.</td></tr>
+  </table>
+  <ol class="steps">
+    <li><b>Read the top bar.</b> Green = LIVE, amber = TEST.</li>
+    <li><b>Switch environments</b> with the LIVE / TEST toggle at the top left. Entering Demonstration mode switches to TEST automatically.</li>
+    <li><b>Test data never reaches LIVE.</b> Demonstration runs, added challenger models and recalibration sandboxes exist only in TEST and can be wiped with one reset.</li>
+  </ol>
+  <div class="note">Governed live behaviour — such as enabling automated reject (§11) — can only be changed
+  in LIVE. The TEST sandbox is permanently pinned to the safe default.</div>
+  <div class="note"><b>Decision surface differs by environment.</b> In <b>LIVE</b> the decision shows only the
+  two production PD models (plus a material-disagreement indicator). The shadow PD challengers, the GBM and
+  Random Forest ML challengers and the CTOS/CBM implied PDs are scored and shown only in <b>TEST</b>, on the
+  model-opinion, dispersion and model-lab surfaces — so frontline LIVE users see a focused decision, not the
+  full laboratory.</div>
+</section>
+
+<!-- ============ 2 HELP ============ -->
+<section id="guide-help">
+  <h2>2 · In-app help and this guide <span class="anchor-id">#guide-help</span></h2>
+  <p>Guidance is delivered in four layers, present on every screen:</p>
+  <table>
+    <tr><th>Layer</th><th>What it is</th></tr>
+    <tr><td>Purpose banner</td><td>A plain-language statement at the top of each screen of what it is for.</td></tr>
+    <tr><td>Field tooltips</td><td>An <code>i</code> icon on every field explaining what it means.</td></tr>
+    <tr><td>Guided steppers</td><td>Multi-step tasks are cued step by step with inline validation.</td></tr>
+    <tr><td>This user guide</td><td>A context-sensitive manual reachable from every screen.</td></tr>
+  </table>
+  <ol class="steps">
+    <li><b>Open contextual help</b> by clicking the <b>📖 User guide</b> link in a screen's purpose banner — it opens this guide in a side drawer, scrolled to the section for that screen.</li>
+    <li><b>Open the full guide</b> any time from the <b>?</b> button in the top bar.</li>
+    <li><b>Jump between topics</b> using the index on the left of the guide.</li>
+  </ol>
+
+  <h3>Using the app on a phone (v0.29.0)</h3>
+  <p>The app <b>auto-detects mobile browsers</b> when it loads — via the browser's client hints, the user-agent
+  string and the working resolution — and switches to a <b>mobile presentation</b>: a compact top bar showing the
+  current screen's name, with the full menu behind the <b>☰</b> button as a slide-in drawer (navigation, the
+  LIVE/TEST switch, Quick Start and this guide). Content reflows to a single column; wide tables scroll sideways
+  inside their own frame (the page itself never pans); charts scale to the screen; buttons and inputs grow to
+  comfortable touch sizes. Every screen and every function — including governed approvals, the Demonstration
+  tabs and the "How to read this" guides — remains available; nothing is cut down.</p>
+  <p>If the detection ever gets it wrong (an unusual browser, a tablet in a keyboard dock), tap
+  <b>Display</b> at the bottom of the drawer to override: <i>auto → mobile → desktop</i>. The choice is
+  remembered on that device. On desktop browsers nothing changes — the desktop presentation is untouched.</p>
+</section>
+
+<!-- ============ 3 END-TO-END FLOW (MASTER FLOWCHART) ============ -->
+<section id="guide-flow">
+  <h2>3 · The end-to-end decision flow <span class="anchor-id">#guide-flow</span></h2>
+  <p class="lead">Every application follows the same fixed order. The master flowchart below is indexed; each
+  node code (e.g. <code>G1</code>, <code>D2</code>) is listed in the <a href="#guide-index">flowchart node index</a>
+  with a link to the section that explains it.</p>
+  <div class="fig">
+    <div class="cap">FC-1 · Master decision flowchart (intake → outcome)</div>
+    <svg viewBox="0 0 720 1180" role="img" aria-label="Master decision flowchart">
+      <defs>
+        <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+          <path d="M0,0 L9,5 L0,10 z" fill="#5A6B70"/>
+        </marker>
+      </defs>
+      <style>
+        .pc{fill:#fff;stroke:#003A70;stroke-width:2}
+        .dc{fill:#FFF6E5;stroke:#E8730C;stroke-width:2}
+        .tc{fill:#EFF6FF;stroke:#003A70;stroke-width:2}
+        .rj{fill:#FBEAEA;stroke:#C5221F;stroke-width:2}
+        .io{fill:#EFF6FF;stroke:#5A6B70;stroke-width:2}
+        .ln{stroke:#5A6B70;stroke-width:1.6;fill:none;marker-end:url(#arr)}
+        .badge{fill:#003A70}
+      </style>
+      <!-- T1 -->
+      <ellipse cx="300" cy="34" rx="150" ry="26" class="tc"/>
+      <text x="300" y="31" text-anchor="middle" class="fc-txt">imSME submits application</text>
+      <text x="300" y="46" text-anchor="middle" class="fc-sub">application ID assigned</text>
+      <rect x="438" y="22" width="26" height="16" rx="3" class="badge"/><text x="451" y="34" text-anchor="middle" class="fc-code">T1</text>
+      <line x1="300" y1="60" x2="300" y2="86" class="ln"/>
+      <!-- P0 intake -->
+      <rect x="170" y="86" width="260" height="46" rx="6" class="pc"/>
+      <text x="300" y="106" text-anchor="middle" class="fc-txt">Intake &amp; variable mapping</text>
+      <text x="300" y="122" text-anchor="middle" class="fc-sub">validate identity, map to dictionary</text>
+      <rect x="404" y="84" width="28" height="16" rx="3" class="badge"/><text x="418" y="96" text-anchor="middle" class="fc-code">P0</text>
+      <line x1="300" y1="132" x2="300" y2="158" class="ln"/>
+      <!-- G1 gate -->
+      <polygon points="300,158 420,212 300,266 180,212" class="dc"/>
+      <text x="300" y="206" text-anchor="middle" class="fc-txt">Gate passed?</text>
+      <text x="300" y="222" text-anchor="middle" class="fc-sub">eligibility · data · fraud</text>
+      <rect x="402" y="170" width="28" height="16" rx="3" class="badge"/><text x="416" y="182" text-anchor="middle" class="fc-code">G1</text>
+      <!-- G1 No -> R1 -->
+      <line x1="420" y1="212" x2="560" y2="212" class="ln"/>
+      <text x="470" y="204" class="fc-edge">No</text>
+      <rect x="560" y="186" width="150" height="52" rx="26" class="rj"/>
+      <text x="635" y="208" text-anchor="middle" class="fc-txt">Reject</text>
+      <text x="635" y="224" text-anchor="middle" class="fc-sub">deterministic hard stop</text>
+      <rect x="688" y="180" width="26" height="16" rx="3" class="badge"/><text x="701" y="192" text-anchor="middle" class="fc-code">R1</text>
+      <!-- G1 Yes down -->
+      <line x1="300" y1="266" x2="300" y2="292" class="ln"/>
+      <text x="312" y="284" class="fc-edge">Yes</text>
+      <!-- S1/S2 scoring -->
+      <rect x="150" y="292" width="300" height="56" rx="6" class="pc"/>
+      <text x="300" y="312" text-anchor="middle" class="fc-txt">Score applicable PD models</text>
+      <text x="300" y="328" text-anchor="middle" class="fc-sub">Bank PD · Financial PD (where data present)</text>
+      <text x="300" y="343" text-anchor="middle" class="fc-sub">each emits PD, band, confidence, drivers</text>
+      <rect x="424" y="290" width="28" height="16" rx="3" class="badge"/><text x="438" y="302" text-anchor="middle" class="fc-code">S1</text>
+      <line x1="300" y1="348" x2="300" y2="374" class="ln"/>
+      <!-- D0 any data -->
+      <polygon points="300,374 420,428 300,482 180,428" class="dc"/>
+      <text x="300" y="424" text-anchor="middle" class="fc-txt">Any model scored?</text>
+      <rect x="402" y="386" width="30" height="16" rx="3" class="badge"/><text x="417" y="398" text-anchor="middle" class="fc-code">D0</text>
+      <line x1="420" y1="428" x2="560" y2="428" class="ln"/><text x="470" y="420" class="fc-edge">No</text>
+      <rect x="560" y="402" width="150" height="52" rx="10" class="tc"/>
+      <text x="635" y="424" text-anchor="middle" class="fc-txt">Refer</text>
+      <text x="635" y="440" text-anchor="middle" class="fc-sub">unable to score</text>
+      <rect x="688" y="396" width="26" height="16" rx="3" class="badge"/><text x="701" y="408" text-anchor="middle" class="fc-code">V1</text>
+      <line x1="300" y1="482" x2="300" y2="508" class="ln"/><text x="312" y="500" class="fc-edge">Yes</text>
+      <!-- B1 bureau -->
+      <rect x="170" y="508" width="260" height="46" rx="6" class="pc"/>
+      <text x="300" y="528" text-anchor="middle" class="fc-txt">Produce bureau signal</text>
+      <text x="300" y="544" text-anchor="middle" class="fc-sub">CTOS / CBM · role &amp; no-hit rules</text>
+      <rect x="404" y="506" width="28" height="16" rx="3" class="badge"/><text x="418" y="518" text-anchor="middle" class="fc-code">B1</text>
+      <line x1="300" y1="554" x2="300" y2="580" class="ln"/>
+      <!-- E1 ensemble -->
+      <rect x="150" y="580" width="300" height="56" rx="6" class="pc"/>
+      <text x="300" y="600" text-anchor="middle" class="fc-txt">Ensemble combination</text>
+      <text x="300" y="616" text-anchor="middle" class="fc-sub">confidence-weighted PD + routing matrix</text>
+      <text x="300" y="631" text-anchor="middle" class="fc-sub">measure disagreement / dispersion</text>
+      <rect x="424" y="578" width="28" height="16" rx="3" class="badge"/><text x="438" y="590" text-anchor="middle" class="fc-code">E1</text>
+      <line x1="300" y1="636" x2="300" y2="662" class="ln"/>
+      <!-- E2 overlays -->
+      <polygon points="300,662 430,720 300,778 170,720" class="dc"/>
+      <text x="300" y="712" text-anchor="middle" class="fc-txt">Overlay triggers?</text>
+      <text x="300" y="728" text-anchor="middle" class="fc-sub">low conf · disagreement · bureau adverse</text>
+      <rect x="408" y="676" width="30" height="16" rx="3" class="badge"/><text x="423" y="688" text-anchor="middle" class="fc-code">E2</text>
+      <line x1="430" y1="720" x2="560" y2="720" class="ln"/><text x="470" y="712" class="fc-edge">Yes</text>
+      <rect x="540" y="694" width="170" height="52" rx="6" class="pc"/>
+      <text x="625" y="714" text-anchor="middle" class="fc-txt">Shift more conservative</text>
+      <text x="625" y="730" text-anchor="middle" class="fc-sub">(toward referral)</text>
+      <rect x="684" y="688" width="30" height="16" rx="3" class="badge"/><text x="699" y="700" text-anchor="middle" class="fc-code">E2a</text>
+      <line x1="625" y1="746" x2="625" y2="800" class="ln"/>
+      <line x1="625" y1="800" x2="318" y2="800" class="ln"/>
+      <line x1="300" y1="778" x2="300" y2="828" class="ln"/><text x="312" y="800" class="fc-edge">No</text>
+      <!-- C1 cutoff -->
+      <rect x="170" y="828" width="260" height="46" rx="6" class="pc"/>
+      <text x="300" y="848" text-anchor="middle" class="fc-txt">Apply cutoff ladder</text>
+      <text x="300" y="864" text-anchor="middle" class="fc-sub">map PD → lane</text>
+      <rect x="404" y="826" width="28" height="16" rx="3" class="badge"/><text x="418" y="838" text-anchor="middle" class="fc-code">C1</text>
+      <line x1="300" y1="874" x2="300" y2="900" class="ln"/>
+      <!-- D2 lane -->
+      <polygon points="300,900 420,954 300,1008 180,954" class="dc"/>
+      <text x="300" y="950" text-anchor="middle" class="fc-txt">Which lane?</text>
+      <rect x="402" y="912" width="30" height="16" rx="3" class="badge"/><text x="417" y="924" text-anchor="middle" class="fc-code">D2</text>
+      <!-- accept left -->
+      <line x1="180" y1="954" x2="70" y2="954" class="ln"/><text x="110" y="946" class="fc-edge">accept</text>
+      <rect x="10" y="928" width="120" height="52" rx="10" class="tc"/>
+      <text x="70" y="950" text-anchor="middle" class="fc-txt">Accept</text>
+      <text x="70" y="966" text-anchor="middle" class="fc-sub">guarantee offer</text>
+      <rect x="104" y="922" width="26" height="16" rx="3" class="badge"/><text x="117" y="934" text-anchor="middle" class="fc-code">O1</text>
+      <!-- refer right -->
+      <line x1="420" y1="954" x2="540" y2="954" class="ln"/><text x="450" y="946" class="fc-edge">grey zone</text>
+      <rect x="540" y="928" width="150" height="52" rx="10" class="tc"/>
+      <text x="615" y="950" text-anchor="middle" class="fc-txt">Refer</text>
+      <text x="615" y="966" text-anchor="middle" class="fc-sub">human review</text>
+      <rect x="664" y="922" width="26" height="16" rx="3" class="badge"/><text x="677" y="934" text-anchor="middle" class="fc-code">O2</text>
+      <!-- reject-candidate down to D3 -->
+      <line x1="300" y1="1008" x2="300" y2="1034" class="ln"/><text x="312" y="1026" class="fc-edge">reject candidate</text>
+      <polygon points="300,1034 430,1088 300,1142 170,1088" class="dc"/>
+      <text x="300" y="1082" text-anchor="middle" class="fc-txt">Automated reject</text>
+      <text x="300" y="1098" text-anchor="middle" class="fc-sub">enabled? (governed)</text>
+      <rect x="406" y="1046" width="30" height="16" rx="3" class="badge"/><text x="421" y="1058" text-anchor="middle" class="fc-code">D3</text>
+      <line x1="170" y1="1088" x2="70" y2="1088" class="ln"/><text x="95" y="1080" class="fc-edge">No</text>
+      <rect x="10" y="1062" width="120" height="52" rx="10" class="tc"/>
+      <text x="70" y="1084" text-anchor="middle" class="fc-txt">Refer</text>
+      <text x="70" y="1100" text-anchor="middle" class="fc-sub">human-confirmed</text>
+      <line x1="430" y1="1088" x2="540" y2="1088" class="ln"/><text x="465" y="1080" class="fc-edge">Yes</text>
+      <rect x="540" y="1062" width="150" height="52" rx="6" class="rj"/>
+      <text x="615" y="1084" text-anchor="middle" class="fc-txt">Reject</text>
+      <text x="615" y="1100" text-anchor="middle" class="fc-sub">automated</text>
+      <rect x="664" y="1056" width="26" height="16" rx="3" class="badge"/><text x="677" y="1068" text-anchor="middle" class="fc-code">O3</text>
+    </svg>
+  </div>
+  <div class="note">Lineage is written to the append-only, hash-chained audit store at <em>every</em> stage above,
+  so any decision is fully reconstructable (§17). The explanation package is stored at decision time (§16).</div>
+  <div class="warn"><b>Launch guardrail.</b> At launch node <code>D3</code> always takes the <em>No</em> branch:
+  automated rejection is disabled, so a reject-candidate is routed to human review. Enabling it is a governed
+  decision — see §11.</div>
+</section>
+
+<!-- ============ 4 ASSESS ============ -->
+<section id="guide-assess">
+  <h2>4 · Submitting an assessment <span class="anchor-id">#guide-assess</span></h2>
+  <p>Use <b>New assessment</b> to submit one MSME application. The screen is a five-step guided stepper; you
+  cannot reach a later step with an invalid earlier one.</p>
+  <ol class="steps">
+    <li><b>Applicant &amp; facility.</b> Enter the applicant name, product, requested amount and tenure. Set
+      whether the applicant is in MSME scope and whether a fraud flag is raised — these feed the gate
+      (<code>G1</code>).</li>
+    <li><b>Bank-statement data.</b> Enter the six Bank model variables (MIA 2, State, Average Credit Amount %,
+      Constitution, Average Low Balance %, DRC). Leave any blank if unavailable — the approved missing-value bin
+      applies and confidence is reduced.</li>
+    <li><b>Financial-statement data.</b> Enter the six Financial model variables. If there is no financial
+      statement, leave all blank and the engine runs on the bank model alone.</li>
+    <li><b>Bureau &amp; consent.</b> Record the bureau result (hit / thin-file / no-hit, risk band, match
+      confidence) and the consents captured. A no-hit never counts against the applicant.</li>
+    <li><b>Review &amp; submit.</b> Check the payload summary, then submit. The engine returns a decision and
+      opens the decision view (§5).</li>
+  </ol>
+  <div class="note">Tip: the <b>Load worked sample</b> button fills the form with a known example so you can see
+  a full decision immediately.</div>
+</section>
+
+<!-- ============ 5 DECISION ============ -->
+<section id="guide-decision">
+  <h2>5 · Reading a decision <span class="anchor-id">#guide-decision</span></h2>
+  <p>The decision view shows the outcome for one application across four tabs.</p>
+  <table>
+    <tr><th>Tab</th><th>What it shows</th></tr>
+    <tr><td>Front screen</td><td>Outcome, combined PD, risk band, confidence, each model's PD side by side, top reason codes, guarantee offer or referral reason.</td></tr>
+    <tr><td>Technical view</td><td>Per-model equation, every variable's WOE bin × coefficient contribution, raw values, model and configuration versions.</td></tr>
+    <tr><td>Explain this decision</td><td>Plain-language explanation, ranked drivers and three-level reason codes (§16).</td></tr>
+    <tr><td>Audit trace</td><td>The full timestamped, hash-verified history of the application (§17).</td></tr>
+  </table>
+  <ol class="steps">
+    <li><b>Read the outcome banner</b> — Accept (green), Refer (orange) or Reject (red) with the combined PD and confidence.</li>
+    <li><b>Read the Guarantee &amp; routing panel</b> (MicroFlex) directly below the banner: whether the case is
+      <b>guarantee-eligible</b> or <b>routed out</b>, the base PD vs the eligible-PD ceiling, the coverage and
+      breakeven fee, and the financier(s) it is routed to. See <a href="#guide-guarantee">§21</a>.</li>
+    <li><b>Compare the models.</b> Each model's PD is shown separately so disagreement is visible, never hidden behind one number.</li>
+    <li><b>Open the detail</b> via the tabs for the arithmetic, the explanation or the forensic trace.</li>
+  </ol>
+  <h3>Outcome taxonomy</h3>
+  <p>There are exactly three user-facing outcomes. <b>“Evaluate” is the assessment step</b> every application
+  passes through — not an outcome. Where neither PD model has enough data, the outcome is <b>Refer</b> with the
+  reason <b>Unable to Score</b>.</p>
+  <table>
+    <tr><th>Outcome</th><th>Meaning</th></tr>
+    <tr><td>Accept</td><td>Grant the guarantee (optionally with conditions) and produce a guarantee offer.</td></tr>
+    <tr><td>Refer</td><td>Route to a human expert (includes Unable-to-Score).</td></tr>
+    <tr><td>Reject</td><td>Decline — see the two kinds below.</td></tr>
+  </table>
+  <h3>Two kinds of reject</h3>
+  <table>
+    <tr><th>Kind</th><th>Trigger</th><th>At launch</th></tr>
+    <tr><td>Deterministic reject</td><td>Ineligibility (non-MSME), failed fraud gate, invalid facility, prohibited case</td><td>Always permitted</td></tr>
+    <tr><td>Model-based automated reject</td><td>High PD / adverse signal with no mitigants</td><td>Disabled — routed to human review until governed-on (§11)</td></tr>
+  </table>
+  <h3>How confidence is computed</h3>
+  <p>Confidence (0–100) is a weighted blend: <code>0.35·model-performance + 0.25·data-completeness +
+  0.20·data-quality + 0.10·population-fit + 0.10·calibration</code>, where the data-quality score is itself
+  <code>0.30·completeness + 0.25·freshness + 0.20·validity + 0.15·consistency + 0.10·outlier</code>. Auto-accept
+  needs confidence ≥ 70; conditional acceptance ≥ 65; below 55 the case shifts one lane more conservative.
+  Confidence is <em>not</em> PD — the same 12% PD can be a strong signal at confidence 90 but needs review at 45.</p>
+  <h3>Expected guarantee economics</h3>
+  <p>Each decision shows its expected economics: <code>Expected Guarantee Loss = PD × EAD × coverage × LGD_net</code>,
+  expected fee income, and <b>Expected Net Value</b> (fee − loss). These are <em>assumption-driven</em> (LGD,
+  recovery and fee rate are governance assumptions) and labelled as such until validated against realised
+  experience. The cutoff ladder is likewise an <b>initial policy ladder pending validation</b>, not yet
+  empirically optimised against observed bad rates.</p>
+  <h3>Representativeness flag</h3>
+  <p>A decision is flagged <b>out-of-distribution</b> when the applicant has low population fit, and
+  <b>near-boundary</b> when its PD sits within ~2 pp of a cutoff line — the cases where the models (trained on
+  accepted, matured facilities) are least reliable, so the PD is treated as directional and the case is retained
+  for reject-inference follow-up.</p>
+</section>
+
+<!-- ============ 6 REGISTER ============ -->
+<section id="guide-decisions">
+  <h2>6 · The decision register <span class="anchor-id">#guide-decisions</span></h2>
+  <p>The <b>Decisions</b> screen lists every assessment in the current environment. Click any row to open its
+  decision view. The register is environment-specific: in LIVE it shows real decisions, in TEST it shows
+  sandbox runs.</p>
+</section>
+
+<!-- ============ 7 REVIEW ============ -->
+<section id="guide-review">
+  <h2>7 · Human review &amp; escalation <span class="anchor-id">#guide-review</span></h2>
+  <p>Referred cases enter the <b>Review queue</b> with an auto-generated expert pack. Reviewers choose an outcome
+  from an approved menu — never free text — and the required approval authority scales with risk.</p>
+  <div class="fig">
+    <div class="cap">FC-2 · Human review &amp; escalation flow</div>
+    <svg viewBox="0 0 700 560" role="img" aria-label="Human review and escalation flow">
+      <defs>
+        <marker id="arr2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+          <path d="M0,0 L9,5 L0,10 z" fill="#5A6B70"/></marker>
+      </defs>
+      <style>
+        .pc2{fill:#fff;stroke:#003A70;stroke-width:2}.dc2{fill:#FFF6E5;stroke:#E8730C;stroke-width:2}
+        .tc2{fill:#EFF6FF;stroke:#003A70;stroke-width:2}.io2{fill:#EFF6FF;stroke:#5A6B70;stroke-width:2}
+        .ln2{stroke:#5A6B70;stroke-width:1.6;fill:none;marker-end:url(#arr2)}.bd{fill:#003A70}
+      </style>
+      <ellipse cx="350" cy="32" rx="150" ry="24" class="tc2"/>
+      <text x="350" y="37" text-anchor="middle" class="fc-txt">Case referred (from FC-1 O2)</text>
+      <line x1="350" y1="56" x2="350" y2="80" class="ln2"/>
+      <rect x="220" y="80" width="260" height="46" rx="6" class="pc2"/>
+      <text x="350" y="100" text-anchor="middle" class="fc-txt">Generate expert review pack</text>
+      <text x="350" y="116" text-anchor="middle" class="fc-sub">models, dispersion, bureau, drivers, checklist</text>
+      <rect x="454" y="78" width="28" height="16" rx="3" class="bd"/><text x="468" y="90" text-anchor="middle" class="fc-code">P1</text>
+      <line x1="350" y1="126" x2="350" y2="150" class="ln2"/>
+      <rect x="240" y="150" width="220" height="44" rx="6" class="pc2"/>
+      <text x="350" y="177" text-anchor="middle" class="fc-txt">Reviewer assesses pack</text>
+      <rect x="434" y="148" width="28" height="16" rx="3" class="bd"/><text x="448" y="160" text-anchor="middle" class="fc-code">P2</text>
+      <line x1="350" y1="194" x2="350" y2="220" class="ln2"/>
+      <polygon points="350,220 480,278 350,336 220,278" class="dc2"/>
+      <text x="350" y="272" text-anchor="middle" class="fc-txt">Authority sufficient?</text>
+      <text x="350" y="288" text-anchor="middle" class="fc-sub">vs required tier</text>
+      <rect x="456" y="232" width="30" height="16" rx="3" class="bd"/><text x="471" y="244" text-anchor="middle" class="fc-code">D4</text>
+      <line x1="480" y1="278" x2="600" y2="278" class="ln2"/><text x="510" y="270" class="fc-edge">No</text>
+      <rect x="560" y="252" width="130" height="52" rx="6" class="pc2"/>
+      <text x="625" y="274" text-anchor="middle" class="fc-txt">Escalate</text>
+      <text x="625" y="290" text-anchor="middle" class="fc-sub">to committee (MCC)</text>
+      <line x1="625" y1="304" x2="625" y2="360" class="ln2"/>
+      <line x1="625" y1="360" x2="368" y2="360" class="ln2"/>
+      <line x1="350" y1="336" x2="350" y2="386" class="ln2"/><text x="362" y="360" class="fc-edge">Yes</text>
+      <rect x="230" y="386" width="240" height="46" rx="6" class="pc2"/>
+      <text x="350" y="406" text-anchor="middle" class="fc-txt">Select approved outcome</text>
+      <text x="350" y="422" text-anchor="middle" class="fc-sub">classified as override if it differs</text>
+      <rect x="444" y="384" width="28" height="16" rx="3" class="bd"/><text x="458" y="396" text-anchor="middle" class="fc-code">P3</text>
+      <line x1="350" y1="432" x2="350" y2="458" class="ln2"/>
+      <rect x="210" y="458" width="280" height="56" rx="6" class="io2"/>
+      <text x="350" y="478" text-anchor="middle" class="fc-txt">Record outcome → audit trail</text>
+      <text x="350" y="494" text-anchor="middle" class="fc-sub">model PD unchanged; human decision is a</text>
+      <text x="350" y="509" text-anchor="middle" class="fc-sub">distinct fact (treatment only)</text>
+      <rect x="464" y="456" width="26" height="16" rx="3" class="bd"/><text x="477" y="468" text-anchor="middle" class="fc-code">P4</text>
+    </svg>
+  </div>
+  <h3>Approval authority matrix</h3>
+  <table>
+    <tr><th>Case characteristic</th><th>Required authority</th></tr>
+    <tr><td>Grey-zone within delegated limits</td><td>Delegated credit officer</td></tr>
+    <tr><td>Material model disagreement</td><td>Expert reviewer + RMD</td></tr>
+    <tr><td>Reject-candidate band (25–35%)</td><td>Senior credit / committee</td></tr>
+    <tr><td>Very high PD (≥35%) or developmental exception</td><td>Credit committee (MCC)</td></tr>
+  </table>
+  <ol class="steps">
+    <li><b>Open a queued case.</b> The pack lays out each model's PD, the dispersion, the bureau view, the primary drivers and a checklist.</li>
+    <li><b>Choose an outcome</b> from the menu (approve / approve with conditions / request information / decline confirmed / escalate to committee).</li>
+    <li><b>Record a structured rationale.</b> Address the model's main drivers with evidence — not "I disagree".</li>
+    <li><b>Escalate if required.</b> If the case needs committee authority, choose escalate; it is parked at committee status.</li>
+  </ol>
+</section>
+
+<!-- ============ 8 MODELS ============ -->
+<section id="guide-models">
+  <h2>8 · Model registry <span class="anchor-id">#guide-models</span></h2>
+  <p>The <b>Models</b> screen is the system of record for every model. The two preset PD models ship registered,
+  versioned and active as production champions; their equations, coefficients and WOE tables are governed
+  configuration, not code. New models are added through the governed lifecycle below.</p>
+  <div class="fig">
+    <div class="cap">FC-4 · Model lifecycle (author → production)</div>
+    <svg viewBox="0 0 700 150" role="img" aria-label="Model lifecycle flow">
+      <defs><marker id="arr4" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L9,5 L0,10 z" fill="#5A6B70"/></marker></defs>
+      <style>.st{fill:#fff;stroke:#003A70;stroke-width:2}.ln4{stroke:#5A6B70;stroke-width:1.6;fill:none;marker-end:url(#arr4)}
+        .shd{fill:#FBF3EA;stroke:#C4690D;stroke-width:2}.prod{fill:#EFF6FF;stroke:#003A70;stroke-width:2}</style>
+      <rect x="8" y="55" width="92" height="40" rx="6" class="st"/><text x="54" y="79" text-anchor="middle" class="fc-txt">Draft</text>
+      <line x1="100" y1="75" x2="120" y2="75" class="ln4"/>
+      <rect x="120" y="55" width="100" height="40" rx="6" class="st"/><text x="170" y="73" text-anchor="middle" class="fc-txt">Validate</text><text x="170" y="87" text-anchor="middle" class="fc-sub">4 layers</text>
+      <line x1="220" y1="75" x2="240" y2="75" class="ln4"/>
+      <rect x="240" y="55" width="100" height="40" rx="6" class="st"/><text x="290" y="73" text-anchor="middle" class="fc-txt">Simulate</text><text x="290" y="87" text-anchor="middle" class="fc-sub">sandbox</text>
+      <line x1="340" y1="75" x2="360" y2="75" class="ln4"/>
+      <rect x="360" y="55" width="110" height="40" rx="6" class="shd"/><text x="415" y="73" text-anchor="middle" class="fc-txt">Shadow run</text><text x="415" y="87" text-anchor="middle" class="fc-sub">zero weight</text>
+      <line x1="470" y1="75" x2="490" y2="75" class="ln4"/>
+      <rect x="490" y="55" width="100" height="40" rx="6" class="st"/><text x="540" y="73" text-anchor="middle" class="fc-txt">Approve</text><text x="540" y="87" text-anchor="middle" class="fc-sub">dual control</text>
+      <line x1="590" y1="75" x2="610" y2="75" class="ln4"/>
+      <rect x="610" y="55" width="82" height="40" rx="6" class="prod"/><text x="651" y="79" text-anchor="middle" class="fc-txt">Production</text>
+    </svg>
+  </div>
+  <p>In the TEST environment the registry also lists the shadow PD challengers and the GBM / Random Forest ML
+  challengers, all at zero decision weight. See §12–§15 for working with them.</p>
+
+  <h3>Evaluation depth — the published metric suite (v0.28.0)</h3>
+  <p>Each model card publishes the <b>full evaluation suite</b>, not AUC alone: <b>AUC</b> and <b>Gini</b>
+  (ranking power), <b>PR-AUC</b> (average precision — the honest headline under class imbalance, read against
+  the sample bad rate rather than 0.5), <b>KS</b> (maximum separation of the goods' and bads' score
+  distributions), <b>Brier</b> (probability accuracy), the <b>development calibration curve</b> (predicted vs
+  observed on the dev sample), and <b>PSI by segment</b> — today's score distribution against the development
+  deciles, overall and per product / state / thin-file segment, with an alert above 0.25 (the same governed
+  threshold the ML promotion gate applies). Live metrics recompute from decided cases once at least ten carry
+  a matured outcome label; below that the card honestly reports insufficient data rather than extrapolating.
+  The published values are notable for their honesty: the Financial model's KS of 0.275 sits <em>below</em> the
+  0.30 gate floor applied to new challengers — consistent with its Tier-2 "supporting evidence only" limit.</p>
+  <p><b>Base rates.</b> The 36% (Bank) and 17% (Financial) "baseline default rates" shown on the cards are the
+  <b>development-sample bad rates</b> — the samples were deliberately bad-enriched for model fitting. They are
+  not portfolio default forecasts. Raw PDs are anchored to those samples and therefore over-state live
+  portfolio risk; the <b>governed calibration layer</b> (§16) is the mechanism that re-anchors them to
+  observed portfolio rates. Every model card carries this note alongside its metrics.</p>
+
+  <h3>Ensemble transparency — the blend formula and its backtest (v0.28.0)</h3>
+  <p>The combined PD is a <b>confidence-weighted blend</b>: <code>combined&nbsp;PD = Σ wᵢ × PDᵢ</code> with
+  <code>wᵢ = confidenceᵢ / Σ confidenceⱼ</code> over the production models that scored (a governed
+  <em>fixed</em> weight from the Phase 4 promotion policy overrides the confidence share for its model). Every
+  decision's <b>Technical view</b> now shows this formula <em>worked with that decision's actual numbers</em> —
+  each model's confidence, weight, PD and weighted contribution, summing to the combined PD. Zero-weight
+  opinions (shadow, unpromoted ML/EBM, bureau-implied) never enter the sum.</p>
+  <p>The <b>Ensemble backtest</b> (Demonstration → Ensemble backtest) demonstrates why the blend exists: a
+  seeded synthetic population is scored through the real scoring path and compared across five strategies —
+  each champion alone, an equal-weight blend, the production confidence-weighted blend, and the blend after
+  per-model Platt calibration — averaged over replications with the spread shown. The calibrated blend
+  consistently beats the best single model (variance reduction across partially-independent views), and the
+  raw-vs-calibrated Brier columns show the base-rate correction empirically. Outcomes are simulated, so only
+  relative comparisons are meaningful; live evidence accumulates on the Monitoring tab.</p>
+</section>
+
+<!-- ============ 9 VARIABLES ============ -->
+<section id="guide-variables">
+  <h2>9 · Variable dictionary <span class="anchor-id">#guide-variables</span></h2>
+  <p>Every variable any model uses is defined and governed in the <b>Variables</b> screen — pre-populated with
+  the twelve variables of the two preset PD models, each with its business and technical definition, its WOE bin
+  table and its validation rule. A model can only be built against registered, approved variables (capacity 104
+  per model).</p>
+  <ol class="steps">
+    <li><b>Browse the dictionary</b> to see each variable's definition, source, expected direction and WOE bins.</li>
+    <li><b>Check open items.</b> Variables with an unresolved modelling decision (e.g. Constitution mapping) are flagged; these must be frozen before live use.</li>
+  </ol>
+</section>
+
+<!-- ============ 10 CONFIG ============ -->
+<section id="guide-config">
+  <h2>10 · Decision &amp; cutoff configuration <span class="anchor-id">#guide-config</span></h2>
+  <p>The <b>Configuration</b> screen shows the active ensemble decision model and cutoff model — the routing
+  matrix, the confidence-weighted blend, the bureau role, the disagreement thresholds, the threshold ladder and
+  the overlays. These are versioned, governed objects; exactly one of each is active at a time.</p>
+  <p>The same screen hosts the governed control for enabling automated reject — see §11.</p>
+</section>
+
+<!-- ============ 11 GOVERNANCE ============ -->
+<section id="guide-governance">
+  <h2>11 · Enabling automated reject (governed) <span class="anchor-id">#guide-governance</span></h2>
+  <p class="lead">Automated adverse (reject) decisioning ships <b>disabled</b>. Turning it on is the most
+  consequential change the engine permits, so it is governed by a dual-control workflow available in
+  <b>LIVE only</b>. The TEST sandbox can never flip live behaviour.</p>
+  <div class="fig">
+    <div class="cap">FC-3 · Governed automated-reject activation (dual control)</div>
+    <svg viewBox="0 0 700 500" role="img" aria-label="Governed automated-reject activation flow">
+      <defs><marker id="arr3" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L9,5 L0,10 z" fill="#5A6B70"/></marker></defs>
+      <style>.pc3{fill:#fff;stroke:#003A70;stroke-width:2}.dc3{fill:#FFF6E5;stroke:#E8730C;stroke-width:2}
+        .tc3{fill:#EFF6FF;stroke:#003A70;stroke-width:2}.rj3{fill:#FBEAEA;stroke:#C5221F;stroke-width:2}
+        .ln3{stroke:#5A6B70;stroke-width:1.6;fill:none;marker-end:url(#arr3)}.bd3{fill:#003A70}</style>
+      <ellipse cx="250" cy="30" rx="140" ry="23" class="tc3"/>
+      <text x="250" y="35" text-anchor="middle" class="fc-txt">Author submits change request</text>
+      <line x1="250" y1="53" x2="250" y2="78" class="ln3"/>
+      <rect x="130" y="78" width="240" height="44" rx="6" class="pc3"/>
+      <text x="250" y="98" text-anchor="middle" class="fc-txt">Reason + evidence + gate ack</text>
+      <text x="250" y="114" text-anchor="middle" class="fc-sub">acknowledge all go-live gates</text>
+      <line x1="250" y1="122" x2="250" y2="148" class="ln3"/>
+      <polygon points="250,148 380,204 250,260 120,204" class="dc3"/>
+      <text x="250" y="198" text-anchor="middle" class="fc-txt">All gates</text>
+      <text x="250" y="214" text-anchor="middle" class="fc-sub">acknowledged?</text>
+      <rect x="356" y="160" width="30" height="16" rx="3" class="bd3"/><text x="371" y="172" text-anchor="middle" class="fc-code">D5</text>
+      <line x1="380" y1="204" x2="520" y2="204" class="ln3"/><text x="420" y="196" class="fc-edge">No</text>
+      <rect x="520" y="178" width="160" height="52" rx="6" class="rj3"/>
+      <text x="600" y="200" text-anchor="middle" class="fc-txt">Submission refused</text>
+      <text x="600" y="216" text-anchor="middle" class="fc-sub">gates not met</text>
+      <line x1="250" y1="260" x2="250" y2="286" class="ln3"/><text x="262" y="278" class="fc-edge">Yes</text>
+      <rect x="150" y="286" width="200" height="40" rx="6" class="pc3"/>
+      <text x="250" y="310" text-anchor="middle" class="fc-txt">Pending — awaiting approver</text>
+      <line x1="250" y1="326" x2="250" y2="352" class="ln3"/>
+      <polygon points="250,352 380,408 250,464 120,408" class="dc3"/>
+      <text x="250" y="402" text-anchor="middle" class="fc-txt">Approver ≠ author?</text>
+      <text x="250" y="418" text-anchor="middle" class="fc-sub">dual control</text>
+      <rect x="356" y="364" width="30" height="16" rx="3" class="bd3"/><text x="371" y="376" text-anchor="middle" class="fc-code">D6</text>
+      <line x1="380" y1="408" x2="520" y2="408" class="ln3"/><text x="420" y="400" class="fc-edge">No</text>
+      <rect x="520" y="382" width="160" height="52" rx="6" class="rj3"/>
+      <text x="600" y="404" text-anchor="middle" class="fc-txt">Approval refused</text>
+      <text x="600" y="420" text-anchor="middle" class="fc-sub">self-approval blocked</text>
+      <line x1="120" y1="408" x2="40" y2="408" class="ln3"/><text x="62" y="400" class="fc-edge">Yes</text>
+      <rect x="2" y="382" width="100" height="52" rx="10" class="tc3"/>
+      <text x="52" y="404" text-anchor="middle" class="fc-txt">Activate</text>
+      <text x="52" y="420" text-anchor="middle" class="fc-sub">LIVE + audit</text>
+    </svg>
+  </div>
+  <ol class="steps">
+    <li><b>Go to Configuration in LIVE</b> and find the <em>Automated reject — governed change control</em> panel.</li>
+    <li><b>Submit a change request.</b> Enter your name, a reason and an evidence reference, then tick every go-live safety-case gate. Submission is refused if any gate is unticked (<code>D5</code>).</li>
+    <li><b>A second person approves.</b> The approver must differ from the author; self-approval is blocked (<code>D6</code>).</li>
+    <li><b>Activation.</b> Once approved, a high-confidence case above the reject-candidate threshold will auto-reject in LIVE. Deterministic fraud/eligibility hard stops are unaffected.</li>
+    <li><b>Emergency suspend.</b> The safe direction — re-disabling — is always available immediately and is itself audited.</li>
+  </ol>
+  <div class="warn">Every submission, approval, rejection and suspension is versioned and written to the audit
+  trail with its actor and timestamp.</div>
+</section>
+
+<!-- ============ 12 DEMO ============ -->
+<section id="guide-demo">
+  <h2>12 · Demonstration mode <span class="anchor-id">#guide-demo</span></h2>
+  <p>Demonstration mode (the ★ tab) is a ringfenced TEST sandbox with a library of sample applications that
+  exercise every decision path. Its tabs are listed below.</p>
+  <table>
+    <tr><th>Tab</th><th>Use it to…</th></tr>
+    <tr><td>Samples &amp; coverage</td><td>Run any sample as a narrated walkthrough, or run all for a coverage matrix (with an outcome-mix donut).</td></tr>
+    <tr><td>★ Visual showcase</td><td>See every operator chart in one place, drawn from live TEST data, each with a one-line <b>Key Point</b> — a single teaching surface for the whole platform (§29).</td></tr>
+    <tr><td>Model opinion &amp; dispersion</td><td>Score the full model panel and see agreement / contradiction (§13).</td></tr>
+    <tr><td>Model maintenance</td><td>Inventory, governed model management (edit coefficients/variables, on/off, promote), recalibration sandbox, add a challenger (§15).</td></tr>
+    <tr><td>Cost-sensitive policy simulator</td><td>Vary the cost ratio and posture and watch the cutoff and lane mix move (§14).</td></tr>
+    <tr><td>Review escalation</td><td>Process referred test cases through the authority matrix (§7).</td></tr>
+    <tr><td>Monitoring &amp; evidence</td><td>Confidence validation (Brier), segment monitoring, overlay/override analytics and the ML promotion gate — populate by recording realised outcomes.</td></tr>
+  </table>
+  <ol class="steps">
+    <li><b>Pick a sample</b> from the library and click <b>Run ▶</b> for the step-by-step narrated walkthrough.</li>
+    <li><b>Step through the stages.</b> Each stage explains what it does, what happened for this application, and the effect on the record.</li>
+    <li><b>Reset test data</b> at any time — the live environment is untouched.</li>
+  </ol>
+</section>
+
+<!-- ============ 13 DISPERSION ============ -->
+<section id="guide-dispersion">
+  <h2>13 · Model opinion &amp; dispersion <span class="anchor-id">#guide-dispersion</span></h2>
+  <p>Score the full panel — the two production models, the shadow PD challengers, the GBM and Random Forest
+  ML challengers, and the CTOS / CBM implied PDs — with only the production models carrying decision weight.
+  The engine reports the spread, the standard deviation and a dispersion level, and flags any contradiction
+  (two models three or more risk bands apart). Material dispersion is the correct trigger for human review,
+  never an averaged-away number.</p>
+  <p>Dispersion is measured on <b>two panels, each labelled with its scope</b>. The <b>decision-weighted</b>
+  panel covers the production models the combined PD is blended from, so its range always contains the combined
+  PD — that is the figure a decision rests on, and it is measured on every assessment in both environments.
+  The <b>full panel</b> adds the zero-weight challenger and bureau views: informative about robustness, but a
+  challenger is free to disagree without changing any decision, so it is reported separately rather than mixed
+  into the headline. Where a screen lists the whole panel, it quotes the full-panel figures; where only one
+  model carries the decision, the decision-weighted level reads <i>Not applicable</i> and names that model.</p>
+  <p>Levels: any two opinions three or more bands apart is a <b>contradiction</b>; a spread above 20 pp without
+  one is a <b>wide spread</b>; above 10 pp <b>Material</b>; above 5 pp <b>Moderate</b>; otherwise
+  <b>consensus</b>. The written summary always matches the level it reports.</p>
+  <p>Disagreement is measured on three axes: the <b>absolute</b> spread (pp), the <b>relative</b> spread
+  (max/min PD ratio — so a 10 pp gap is read differently at 2% than at 30%), and the <b>risk-band gap</b>,
+  with a band-aware flag when models sit two or more bands apart.</p>
+</section>
+
+<!-- ============ 14 COST ============ -->
+<section id="guide-cost">
+  <h2>14 · Cost-sensitive policy simulator <span class="anchor-id">#guide-cost</span></h2>
+  <p>Set the relative cost of a false negative (approving a future default) against a false positive (wrongly
+  rejecting a viable MSME) and choose a posture — cautious, neutral or inclusive. The engine computes the
+  resulting approval cutoff and shows the accept / refer / decline mix and expected loss across the demonstration
+  population. Raising the cost of a missed default lowers the cutoff (more cautious); an inclusive posture raises
+  it (more approvals).</p>
+  <h3>The cutoff function</h3>
+  <p>With <code>r = C<sub>FN</sub> / C<sub>FP</sub></code> (cost of a missed default ÷ cost of a wrongful
+  rejection): <code>cutoff = 0.27 (Youden baseline) − 0.06·ln(r) + posture_shift + 0.02·(dev_weight−1)</code>,
+  clamped to 5–45%. The posture shift is −0.05 cautious, 0 neutral, +0.05 inclusive. The grey zone straddles the
+  cutoff at <code>t_low = cutoff − 0.07</code> and <code>t_high = cutoff + 0.08</code>.</p>
+  <p>The simulator then reports, across the population, the accept/refer/decline mix and the economics —
+  expected guarantee loss (<code>Σ PD·EAD·coverage·LGD</code>), expected fee income, net financial value and a
+  developmental-reach count — so the choice is weighed on CGC's dual mandate, not credit loss alone.</p>
+  <div class="note">The simulator is analysis only. Changing the production cutoff is a governed configuration
+  change subject to scenario approval by the cut-off owner, credit policy and RMD/validation.</div>
+</section>
+
+<!-- ============ 15 MAINTENANCE ============ -->
+<section id="guide-maintenance">
+  <h2>15 · Model maintenance <span class="anchor-id">#guide-maintenance</span></h2>
+  <ol class="steps">
+    <li><b>Inventory.</b> See every model with its role, status, version and AUC.</li>
+    <li><b>Recalibrate (sandbox).</b> Adjust an ML challenger's calibration (α, β) and see the PD before and after on a sample. This is a simulation — it activates nothing.</li>
+    <li><b>Add a challenger.</b> Register a new test challenger; it enters as a draft shadow model at zero weight and appears in the dispersion panel.</li>
+  </ol>
+
+  <h3>Governed model management (edit · on/off · promote)</h3>
+  <p>The <b>Governed model management</b> panel at the top of this tab lets a data-science user change the PD
+  models as a governed, ringfenced change. The code registry stays the safe baseline — the store holds only
+  your overrides, so an empty store behaves exactly like the shipped models.</p>
+  <ol class="steps">
+    <li><b>Edit a model.</b> Open <b>✎ Edit</b> on a model to change its <b>intercept</b>, each variable's
+      <b>coefficient (β)</b>, and to <b>add or remove explanatory variables</b> from the variable dictionary.
+      <b>Simulate impact</b> first to see the representative PD before → after.</li>
+    <li><b>Turn a model on / off.</b> Disable or enable a production model; a disabled production model leaves the
+      ensemble. At least one production model must stay enabled.</li>
+    <li><b>Promote / demote.</b> Promote a shadow challenger to <b>production</b> (or demote one), subject to the
+      promotion gate (AUC/KS, calibration, PSI, fairness, explainability) and dual control.</li>
+  </ol>
+  <p><b>Ringfenced and dual-control.</b> In <b>TEST</b> changes apply immediately (sandbox) and feed TEST
+  decisions. In <b>LIVE</b> each change is <b>queued and requires activation by a different approver</b>
+  (author ≠ approver), recorded in the append-only, hash-chained audit trail and versioned.</p>
+
+  <h3>EBM glassbox ML (ingest · score · explain)</h3>
+  <p>Explainable Boosting Machine (EBM) models run here as <b>glassbox ML challengers</b>. An EBM is an additive
+  model — <span class="mono">logit(PD) = intercept + Σ fᵢ(xᵢ) + selected interactions</span> — that approaches
+  black-box ML accuracy while staying fully explainable. Demonstration ships a predefined
+  <b>EBM Cashflow PD (glassbox)</b> as a shadow challenger.</p>
+  <ol class="steps">
+    <li><b>Inspect.</b> The <b>EBM models — glassbox ML</b> card shows each model's per-variable contribution
+      (shape) curves and any two-variable interaction terms.</li>
+    <li><b>Score.</b> Score a representative applicant to see the PD with the additive, term-by-term
+      contribution breakdown.</li>
+    <li><b>Ingest.</b> Paste a pre-trained EBM's structure (the JSON exported from interpret.ml — shape functions
+      plus interactions). The engine validates it and registers it as a shadow challenger.</li>
+  </ol>
+  <p>EBMs are <b>trained offline</b> and only <b>ingested, scored and explained</b> in-engine — keeping borrower
+  data out of external / AI tooling. They run at <b>zero decision weight</b> in the TEST challenger and
+  dispersion panel until they clear the promotion gate; LIVE decisioning is unaffected.</p>
+
+  <h3>ML / EBM promotion — the enforced gate (Phase 4, v0.26.0)</h3>
+  <p>The <b>ML / EBM promotion</b> panel makes a GBM / RF / EBM challenger <b>promotable</b> from shadow
+  (zero decision weight) to <b>production decision weight</b> — under a hard, governed gate. A promoted,
+  calibrated model then blends into the combined PD like a champion; until promoted, nothing changes.</p>
+  <ol class="steps">
+    <li><b>Read the gate.</b> Each challenger card evaluates five criteria live, marked ✓ / ⚠ / ✗:
+      <b>discrimination</b> (AUC ≥ 0.70, KS ≥ 0.30), <b>calibration (mandatory)</b> — a governed calibration
+      must be <em>active</em> for the model and its measured deviation ≤ 0.05, <b>stability</b> (PSI ≤ 0.25),
+      <b>fairness / inclusion</b> (worst subgroup disparity ≤ 0.20), and <b>explainability</b>. An
+      <b>EBM passes explainability natively</b> — its additive per-term contributions are auditable reason codes;
+      <b>GBM / RF pass on SHAP with a caution</b> (weaker for adverse-action reasoning, so documented
+      reason-code sign-off is required before any automated adverse decision).</li>
+    <li><b>Calibrate first.</b> Raw ML/EBM scores do not align to observed default rates. Submit a
+      Platt / isotonic calibration on the <b>Calibration</b> screen and have a second person activate it —
+      only then can the gate pass. If the calibration is later suspended, the promoted model
+      <b>automatically drops out</b> of scoring (it never carries weight on raw output).</li>
+    <li><b>Choose the weight policy.</b> <b>Confidence-blended</b> (default) lets the model share the blend by
+      its confidence score, exactly like a champion; <b>fixed cap</b> pins its decision weight to a governed
+      value (≤ 0.50 — an ML/EBM model can never take majority control of the blend).</li>
+    <li><b>Promote (dual control).</b> In <b>TEST</b> a passing promotion applies immediately. In <b>LIVE</b> it
+      queues for activation by a <b>different approver</b>, and the gate is <b>re-checked at activation</b> —
+      a calibration that lapsed in between blocks it. <b>Demote</b> is immediate in both environments
+      (de-risking always has a fast path).</li>
+  </ol>
+  <p><b>What promotion changes.</b> The promoted model is scored through the <b>governed calibration layer</b>
+  into the production model set: it moves the combined PD, carries a blend weight, contributes reason codes to
+  the explanation, and is excluded from the shadow/dispersion panel (no double-counting). Everything cascades —
+  band, lane, confidence, guarantee offer — exactly as for a regression champion.</p>
+</section>
+
+<!-- ============ 16 CALIBRATION ============ -->
+<section id="guide-calibration">
+  <h2>16 · Calibration (governed) <span class="anchor-id">#guide-calibration</span></h2>
+  <p>The production scorecards were trained on a sample with a much higher bad-rate (~36%) than the live
+  portfolio they run on (~12%), so the <b>raw</b> PD a model produces tends to <b>over-state</b> risk.
+  Calibration is the correction that maps a raw PD onto the rate actually observed in the portfolio. Every
+  decision now shows <b>raw PD → calibrated PD</b>, and the calibration version is recorded alongside the
+  model version.</p>
+  <p><b>Default is uncalibrated (raw).</b> A model passes its raw PD straight through until a calibration is
+  governed in — so behaviour never changes silently.</p>
+  <h3>How a calibration is brought in (dual control)</h3>
+  <ol class="steps">
+    <li><b>Submit a candidate.</b> Data science submits a method (Platt, intercept/slope, band-table or
+      isotonic-knots) with its parameters and the dataset it was fit on. The engine validates it automatically:
+      it must be monotonic (higher raw PD → higher calibrated PD), stay in range, cover the PD bands with no
+      gaps, and reproduce any supplied golden points.</li>
+    <li><b>Simulate the change-impact.</b> Before anything is activated, see the mean-PD shift and the band-mix
+      before and after over the demonstration population. This is a simulation — it decides nothing.</li>
+    <li><b>Activate by a second approver.</b> The approver must differ from the author (dual control). On
+      activation the calibration is versioned (e.g. <code>CAL_bank_v1</code>) and the event is audited.</li>
+    <li><b>Emergency suspend.</b> A risk officer can revert any model to uncalibrated (raw) at once — the safe
+      direction — and the reversion is itself audited.</li>
+  </ol>
+  <p class="note">Calibration is ringfenced per environment: the TEST sandbox can be exercised freely without
+  touching live behaviour. See it end to end under <b>Demonstration → Calibration</b>.</p>
+</section>
+
+<!-- ============ 17 REJECT INFERENCE ============ -->
+<section id="guide-rejectinf">
+  <h2>17 · Reject inference (governed) <span class="anchor-id">#guide-rejectinf</span></h2>
+  <p>The scorecards only ever learn from <b>accepted, matured</b> facilities. The applications that were
+  rejected or referred are the missing half of the picture: we never find out how they would have performed.
+  The engine does not <i>model</i> reject inference — that is a data-science exercise — but it provides the
+  auditable apparatus around it, so that work rests on sound, governed foundations.</p>
+  <h3>Reject-population register &amp; export</h3>
+  <ol class="steps">
+    <li>Every non-accept (Refer or Reject) is <b>retained</b> with its features, the reason it was not accepted,
+      and its out-of-distribution / near-boundary flags.</li>
+    <li>The register is queryable and <b>exportable as JSON or CSV</b> — the dataset a reject-inference study
+      needs. De-identify before using it in any external tool.</li>
+    <li>Each entry carries a <b>bureau follow-up status</b> (pending / obtained / not-found), so the eventual
+      realised outcome can be joined back on.</li>
+  </ol>
+  <h3>Controlled pilot (governed)</h3>
+  <p>The only unbiased way to learn how the rejected population performs is to approve some of them and watch.
+  A controlled pilot approves a <b>randomised, exposure-capped</b> slice of grey-zone Refers for exactly this
+  purpose. It is deliberately constrained:</p>
+  <ol class="steps">
+    <li>Enrolment is decided by a stable hash of the application id, so it is <b>reproducible and auditable</b> —
+      the same application always lands in the same arm.</li>
+    <li>It is submitted, validated and then <b>activated by a second approver</b>; it has a hard cap on the
+      number of pilot approvals and a stated kill-criteria, and can be stopped at any time (kill-switch).</li>
+    <li>It only ever surfaces an <b>Approve</b> recommendation to gather data — it never automates a Reject —
+      and it <b>never silently changes the recorded decision outcome</b>; the pilot recommendation is tagged and
+      reversible.</li>
+  </ol>
+  <h3>Deployment gate (governed)</h3>
+  <p>Before any reject-inference-derived model or calibration may influence live decisions, a <b>deployment
+  gate</b> must be opened. It is <b>closed by default</b> and can only be opened — by a second approver — once
+  the full evidence pack is present: documented methodology, holdout performance (including unbiased pilot
+  outcomes), a backtest, and a fair-lending / adverse-impact review. The gate state is surfaced on every
+  decision. See it end to end under <b>Demonstration → Reject inference</b>.</p>
+</section>
+
+<!-- ============ 18 EXPLAIN ============ -->
+<section id="guide-explain">
+  <h2>18 · Explainability <span class="anchor-id">#guide-explain</span></h2>
+  <p>The explainability view answers, in plain language, why an application was accepted, referred or rejected.
+  It is generated from the stored decision-time lineage, so it always reflects the decision as made.</p>
+  <ol class="steps">
+    <li><b>Read the headline</b> — the outcome and the main reason in one or two sentences.</li>
+    <li><b>Follow the decision-path narrative</b> — which gate, models, agreement, cutoff and overlays fired.</li>
+    <li><b>Review the ranked drivers and reason codes</b> at three audience levels: credit-officer, technical (validators) and applicant-facing.</li>
+  </ol>
+</section>
+
+<!-- ============ 19 AUDIT ============ -->
+<section id="guide-audit">
+  <h2>19 · Audit trace <span class="anchor-id">#guide-audit</span></h2>
+  <p>The audit trace reconstructs the full chronological history of one application — every stage, timestamped
+  and actor-stamped, with its inputs, the transformation applied and its outputs. It reads an append-only,
+  SHA-256 hash-chained store, so it is tamper-evident: viewing a trace can never alter it.</p>
+  <ol class="steps">
+    <li><b>Open the Audit trace tab</b> of any decision.</li>
+    <li><b>Check the chain verification</b> banner — it re-derives every hash end to end.</li>
+    <li><b>Expand any stage</b> to see its exact inputs, transformation and outputs with actual values.</li>
+  </ol>
+</section>
+
+<!-- ============ 20 ERRORS ============ -->
+<section id="guide-errors">
+  <h2>20 · Reporting an error <span class="anchor-id">#guide-errors</span></h2>
+  <p>Every screen carries a way to report a problem from exactly where it is seen. A report captures the screen,
+  the record in view, the user and the timestamp automatically; you add a description and any attachments. Reports
+  enter a governed triage workflow and link to the related application's audit trace.</p>
+</section>
+
+<!-- ============ 21 GUARANTEE-ELIGIBILITY & ROUTING ============ -->
+<section id="guide-guarantee">
+  <h2>21 · Guarantee-eligibility &amp; smart routing <span class="anchor-id">#guide-guarantee</span></h2>
+  <p>Under imSME MicroFlex, CGC's role is to determine <b>guarantee-eligibility</b> and <b>route</b> each case to
+  the best-fit financier; the partner then underwrites, approves and disburses. The decision view shows this in the
+  <b>Guarantee &amp; routing</b> panel.</p>
+  <h3>The two journeys</h3>
+  <ol class="steps">
+    <li><b>Journey 1 — guarantee-supported.</b> The case is <b>guarantee-eligible</b>: it is routed to the
+      best-fit guarantee-backed partner(s), shown with the programme, the coverage % and the partners matched on
+      product, PD ceiling, amount band and constitution.</li>
+    <li><b>Journey 2 — non-guarantee.</b> If the case is not guarantee-eligible it is <b>not rejected</b> — it is
+      routed to suitable non-guarantee financiers / schemes. The customer is never simply dropped.</li>
+  </ol>
+  <h3>What makes a case guarantee-eligible</h3>
+  <p>All three must hold: the <b>base PD</b> is within the governed <b>eligible-PD ceiling</b> (<a href="#guide-scheme">§23</a>);
+  the standardised eligibility criteria pass when enforcement is on (<a href="#guide-ec">§22</a>); and an active
+  programme has exposure headroom (<a href="#guide-programmes">§24</a>).</p>
+  <h3>Base PD and the PD basis (phasing)</h3>
+  <p>The base PD honours the governed <b>PD basis</b>: in <b>Phase 1</b> the CRA (CTOS) PD is the base and the
+  internal PD runs in shadow; in <b>Phase 2</b> the internal PD is the base. Both are shown so they can be compared.</p>
+  <h3>Breakeven guarantee fee</h3>
+  <p>The panel shows an estimated <b>breakeven guarantee fee</b> (≈ coverage × PD). This is the economics behind the
+  PD ceiling: a ceiling set too high implies a breakeven fee above commercial pricing — which is why the ceiling is a
+  governed commercial choice, not a fixed number.</p>
+</section>
+
+<!-- ============ 22 STANDARDISED ELIGIBILITY & CONDUCT ============ -->
+<section id="guide-ec">
+  <h2>22 · Standardised eligibility criteria &amp; conduct <span class="anchor-id">#guide-ec</span></h2>
+  <p>Every application is assessed against the scheme's standardised eligibility criteria. Each criterion is reported
+  as <b>PASS</b>, <b>FAIL</b> or <b>NOT ASSESSED</b> (when the input was not supplied — a blank is never treated as a
+  failure). The thresholds are governed parameters (<a href="#guide-scheme">§23</a>).</p>
+  <h3>The criteria</h3>
+  <p>Financing amount within the envelope; tenure within range; annualised turnover (or net monthly deposit) floor;
+  facility ≤ a set fraction of turnover; DSCR/DRC with a step-up by facility size; allowed business constitution;
+  minimum Malaysian ownership; minimum months operating; key-management age (with the <b>over-65 successor /
+  guarantor</b> rule); <b>CCRIS conduct</b> (missed-instalment limits, latest-month MIA, no AKPK); no adverse
+  litigation; and a joint-and-several guarantee (JSG) / guarantor.</p>
+  <h3>CCRIS conduct &amp; guarantor</h3>
+  <p>CCRIS (BNM) is used as the <b>conduct</b> source — distinct from the CTOS/CBM bureau-implied-PD panel — and
+  drives the conduct criteria. The guarantor / JSG is captured at intake; for key management over the maximum age,
+  an eligible successor must be identified as guarantor.</p>
+  <h3>Advisory vs enforced</h3>
+  <p>Enforcement is a governed toggle. When <b>advisory</b>, the criteria are assessed and surfaced but do not block.
+  When <b>enforced</b>, an EC failure (or a PD above the ceiling) makes the case not guarantee-eligible and routes it
+  out (Journey 2) — it is never an automated reject.</p>
+</section>
+
+<!-- ============ 23 SCHEME SETTINGS (GOVERNED) ============ -->
+<section id="guide-scheme">
+  <h2>23 · Scheme settings (governed parameters) <span class="anchor-id">#guide-scheme</span></h2>
+  <p>Open <b>⚙ Scheme settings</b> from the top navigation. Every scheme threshold is a <b>parameter, not a constant
+  in code</b> — including the <b>eligible-PD ceiling</b>, which is a Risk-Management-Committee choice and is
+  <b>not</b> hardcoded to any figure. Parameters are grouped: Eligibility / PD (ceiling, PD basis, EC enforcement),
+  financing envelope, affordability, and applicant / conduct.</p>
+  <h3>Changing a setting (dual control)</h3>
+  <ol class="steps">
+    <li><b>Propose a change</b> — pick the parameter, enter the new value, your identity and a reason (≥ 10 chars).
+      The value is validated (type, range, list/enum) and checked for coherence against the other settings.</li>
+    <li><b>A second approver activates it.</b> The approver must differ from the author (dual control). The change is
+      then versioned and written to the audit trail.</li>
+    <li><b>Emergency revert.</b> Any single setting can be reverted to its safe default, itself audited.</li>
+  </ol>
+  <p>Settings are ringfenced per environment, so the TEST sandbox can be exercised without touching live behaviour.</p>
+</section>
+
+<!-- ============ 24 PROGRAMMES, PARTNERS & RISK CONTROLS ============ -->
+<section id="guide-programmes">
+  <h2>24 · Programmes, partners &amp; risk controls <span class="anchor-id">#guide-programmes</span></h2>
+  <p>Open <b>Programmes</b> from the top navigation. A programme (e.g. the FSMY Micro Term Financing/-i first
+  deployment) carries a size, a <b>guarantee-exposure cap</b>, a <b>coverage</b> basis (a flat per-programme rate
+  such as 50%, or graduated by risk band) and a status (active / paused / halted). Applications are routed to the
+  participating financiers listed here, matched on product, PD ceiling, amount band and constitution.</p>
+  <h3>Exposure</h3>
+  <p>Each programme tracks used guarantee exposure against its cap. When exposure is exhausted, new cases are no
+  longer guarantee-eligible and are routed out — the customer is not dropped.</p>
+  <h3>Programme risk controls</h3>
+  <ol class="steps">
+    <li><b>Tripwire ladder on portfolio NPF.</b> NPF at the first tripwire triggers a <b>CRAC review</b>; above it,
+      CRAC is <b>tightened</b> (programme paused); beyond the upper tripwire the programme is <b>halted</b> and new
+      onboarding stops. Feeding an observed NPF on the Programmes screen applies the recommended governed status.</li>
+    <li><b>Cooling-off &amp; strategic early default.</b> A zero-repayment account inside the cooling-off window is a
+      strategic early default — guarantee coverage is forfeited and it counts toward a programme-level cap (a % of
+      programme size).</li>
+  </ol>
+</section>
+
+<!-- ============ 24a GUARANTEE ECONOMICS (APPROVED JOURNEY 1) ============ -->
+<section id="guide-economics">
+  <h2>24a · Guarantee economics — approved Journey 1 <span class="anchor-id">#guide-economics</span></h2>
+  <p class="lead">The <b>💰 Guarantee economics</b> screen summarises the expected economics of the guarantees CGC
+  would actually stand behind: the applications that were both <b>approved</b> (Accept) and
+  <b>guarantee-eligible</b> (Journey 1) in the current environment. It answers "what is the guarantee book worth,
+  and does it price its own risk?" — for both <b>LIVE</b> and <b>TEST</b> (the environment switch scopes it).</p>
+
+  <h3>What it reports</h3>
+  <table>
+    <tr><th>Figure</th><th>Meaning</th></tr>
+    <tr><td>Financing facilitated</td><td>Total facility amount (EAD) across approved Journey 1 cases.</td></tr>
+    <tr><td>Covered exposure</td><td>The part CGC guarantees: EAD × coverage. Loss and capital sit on this; the fee is quoted on the financing.</td></tr>
+    <tr><td>Expected fee income</td><td>The <b>quoted guarantee fee</b> (from the governed fee schedule) on the financing amount — the real fee, not a placeholder.</td></tr>
+    <tr><td>Expected loss</td><td>Σ (PD × EAD × coverage × LGD) — the mean loss over many statistically similar guarantees.</td></tr>
+    <tr><td>Expected net return</td><td>Fee income − expected loss − operating cost. Green if positive, red if negative.</td></tr>
+    <tr><td>Portfolio RAROC (binding)</td><td>Risk-adjusted return on capital, <b>pooled</b> across the book (Σ net return ÷ Σ capital), against the governed 15% hurdle. Binding = the lower of the regulatory and stress views.</td></tr>
+  </table>
+
+  <h3>The visualization</h3>
+  <p>An <b>economics waterfall</b> presents the whole book in one picture: expected fee income (green) is drawn
+  down by expected loss (red) — and operating cost, if any — to arrive at the net return (blue if positive, red
+  if negative). Beside it, a donut shows <b>covered exposure by risk band</b>, and a per-band table gives the
+  fee, loss, net return and RAROC of each band — so you can see immediately which bands make or lose money.
+  Breakdowns by programme (with exposure bars) and by state follow.</p>
+
+  <div class="note"><b>Reading a negative net return.</b> If the book shows a negative expected net return (as
+  the demonstration TEST book does), it is a <b>governed-pricing signal</b>, not a case-selection error: at the
+  current fee schedule the quoted fee is below the expected loss on the covered exposure. The levers are the
+  <b>fee schedule</b> (§25) and the <b>eligible-PD ceiling</b> (§23) — both governed — never individual
+  approvals. The pricing-viability grid on Scheme settings shows the breakeven fee per band.</div>
+
+  <div class="warn"><b>LIVE is often empty.</b> In the default advisory posture, automated accept is gated by
+  confidence and automated reject is off, so most LIVE cases route to human review or to a non-guarantee
+  journey rather than to a straight-through guarantee approval — so the screen may show "no approved Journey 1
+  guarantees yet". The TEST demonstration book shows it fully populated. All figures are indicative expectations
+  under governed assumptions (LGD, recovery, stress multiple, capital factor, hurdle) pending validation against
+  realised guarantee experience.</div>
+</section>
+
+<!-- ============ 25 GUARANTEE FEE SCHEDULE ============ -->
+<section id="guide-fee">
+  <h2>25 · Guarantee fee schedule (governed) <span class="anchor-id">#guide-fee</span></h2>
+  <p>Separately from <b>coverage</b> (how much loss CGC covers), the engine produces a governed
+  <b>guarantee-fee quote</b> for each decision. The fee is <b>risk-based</b>:</p>
+  <p style="margin:6px 0"><code>fee % p.a. = base rate × pricing-band multiplier (A–E) × tenure factor × sector multiplier</code> (capped).</p>
+  <ol class="steps">
+    <li>The base rate, the per-band multipliers, the tenure uplift, the cap and the sector multiplier table are all
+      <b>governed scheme parameters</b>, changed only by dual control (Scheme settings).</li>
+    <li>The quote is shown on the decision and in the API; the <b>Scheme settings</b> screen renders the whole schedule
+      as a heatmap (fee % by band × tenure and by band × sector).</li>
+    <li>This is a <b>quote only</b> — the engine does not collect, share or refund fees (see §26).</li>
+  </ol>
+
+  <h3>Configuring the schedule (governed, reasonability-tested)</h3>
+  <p>On <b>⚙ Scheme settings</b> the <b>“Configure guarantee-fee schedule (governed)”</b> card makes the whole heatmap
+  <b>fully editable</b>: the base rate (p.a. %), the fee cap, the tenure uplift per extra year, and every
+  <b>per-band (A–E)</b> and <b>per-sector</b> multiplier.</p>
+  <ol class="steps">
+    <li><b>Preview &amp; validate.</b> Recomputes the heatmap live (band × tenure and band × sector) from your proposed
+      values and runs the reasonability checks <em>before</em> anything is submitted. A reasonable config shows the new
+      heatmap; an unreasonable one is <b>rejected</b> with a plain-English list of the offending values.</li>
+    <li><b>Propose changes (dual control).</b> Enter an <b>author</b> and a <b>reason</b> (≥10 characters); the editor
+      re-validates, then submits <b>only the parameters you changed</b> through the governed change route. As with every
+      governed setting, a <b>second approver</b> (author ≠ approver) must activate the change before it takes effect —
+      until then LIVE is unchanged.</li>
+  </ol>
+  <p><b>Reasonability tests — out-of-bounds extreme values are rejected</b> at both the preview and the submit layer
+  (an attempted governed submit of an extreme value is refused, HTTP 422):</p>
+  <ul>
+    <li><b>Hard bounds per field:</b> base rate ≤ 10% p.a., cap ≤ 30% p.a., tenure uplift ≤ 1.0×/yr, and every band /
+      sector multiplier within <b>0–5.0×</b>.</li>
+    <li><b>Base ≤ cap:</b> a base fee above the cap is rejected — it would flatten all band / tenure / sector
+      differentiation.</li>
+    <li><b>Compound worst-case:</b> the schedule’s worst achievable fee (base × highest band × highest sector ×
+      longest-tenure factor) may not exceed the <b>40% p.a. reasonability limit</b>; the message names the offending
+      combination and the resulting fee.</li>
+  </ul>
+  <p>The reasonability limits are deliberately generous guard-rails against typos and extreme entries — they bound what
+  can be <em>entered</em>, while the dual-control approval governs what is actually <em>adopted</em>.</p>
+</section>
+
+<!-- ============ 26 MONEY-LAYER BOUNDARY ============ -->
+<section id="guide-boundary">
+  <h2>26 · Money-layer boundary &amp; the guarantee-instruction <span class="anchor-id">#guide-boundary</span></h2>
+  <p>MicroFlex <b>holds no funds and moves no money</b>. It decides guarantee-eligibility, quotes the coverage and fee,
+  and routes — then hands over a <b>guarantee-instruction</b> for a settlement system to act on. The following are
+  <b>out of the engine</b> and owned elsewhere (imSME / financier / settlement, to be confirmed at sign-off):
+  fee collection, surplus sharing, unutilised-fee refunds, the reserve buffer, and disbursement.</p>
+  <h3>The hand-over contract</h3>
+  <p>For any decision, the guarantee-instruction (API: <code>/v1/assessments/{id}/guarantee-instruction</code>) returns the
+  decision, programme, coverage %, fee quote, indicative guarantee and annual-fee amounts, and the routed partner —
+  the figures are indicative quotes from the decision, not settled amounts.</p>
+</section>
+
+<!-- ============ 27 GO-LIVE POSTURE ============ -->
+<section id="guide-posture">
+  <h2>27 · Go-live posture (advisory vs enforced) <span class="anchor-id">#guide-posture</span></h2>
+  <p>By default the engine is <b>advisory / decision-support</b>: the standardised eligibility criteria and the PD
+  ceiling are <b>assessed and surfaced but do not gate</b>, and automated reject is off. The posture chip in the top bar
+  shows <b>ADVISORY</b> or <b>ENFORCED</b>.</p>
+  <ol class="steps">
+    <li>Turning on enforcement (the governed <code>ec_enforced</code> setting, dual control) makes an EC failure or a PD
+      above the ceiling <b>route the case out</b> rather than only flag it.</li>
+    <li>The full posture (enforcement, the PD ceiling, automated-reject, calibration and gate state, and a go-live
+      checklist) is available at <code>/v1/posture</code>.</li>
+  </ol>
+</section>
+
+<!-- ============ 28 ACCESS CONTROL ============ -->
+<section id="guide-rbac">
+  <h2>28 · Access control (opt-in roles) <span class="anchor-id">#guide-rbac</span></h2>
+  <p>The reference build has no built-in authentication. An <b>opt-in role scaffold</b> (viewer / officer / approver /
+  admin) can gate governed actions — approvals, activations, reverts, programme status — when enabled
+  (<code>MICROFLEX_RBAC=1</code>, role asserted via an <code>X-Role</code> header). It is <b>off by default</b>, and in a real
+  deployment it is replaced by your identity provider (SSO) and role-based access control.</p>
+</section>
+
+<!-- ============ 29 OPERATOR CHARTS ============ -->
+<section id="guide-charts">
+  <h2>29 · Operator charts (visualization) <span class="anchor-id">#guide-charts</span></h2>
+  <p>Several screens augment their data tables with charts (the table remains the source of truth). All are themed to
+  the risk-band colours and need no plug-ins:</p>
+  <ol class="steps">
+    <li><b>Decision view</b> — a risk-band gauge (PD against the bands and the eligible-PD ceiling), a confidence bar
+      with the conservative (55) and auto-accept (70) thresholds, a model-opinion dispersion dot-plot, a
+      <b>distance-to-threshold dial</b> (base PD against the ceiling, the accept/refer cutoff and the nearest band
+      edge, with a one-line marginality call), an <b>eligibility status board</b> (the criteria as a
+      pass/fail/not-assessed strip with the binding constraint marked), and a compact <b>score-contribution
+      waterfall</b> (the top drivers). The <b>Technical view</b> shows the full per-model waterfall above the
+      WOE table — drawn in log-odds, where the terms add up, with PD shown at the ends.</li>
+    <li><b>Programmes</b> — an exposure-utilisation bar and an NPF tripwire gauge per programme.</li>
+    <li><b>Decisions</b> — an outcome-mix donut.</li>
+    <li><b>Scheme settings</b> — the guarantee-fee heatmap (§25).</li>
+    <li><b>Demonstration</b> — the cost-sensitive policy simulation curve, the calibration transfer curve, and a reliability plot
+      (predicted vs observed default) in monitoring.</li>
+  </ol>
+  <p><b>One place to see them all — Demonstration → ★ Visual showcase.</b> This tab gathers every chart above onto
+  a single teaching surface, drawn from live TEST data (a representative applicant is scored, plus the active
+  programme, fee schedule and cost sweep). Each card carries a one-line <b>Key Point</b> stating what the chart
+  tells an operator. The two charts that need a governed setup — the calibration transfer curve and the reliability
+  plot — show a clearly-labelled illustrative example here, with a pointer to their own governed tab. Charts augment,
+  never replace, the underlying data table.</p>
+
+  <h3>“How to read this” — the built-in statistical reading guides (v0.27.0)</h3>
+  <p>Every chart and analytic across the app now carries a collapsible <b>“How to read this”</b> guide directly
+  beneath it. Click the dashed bar to expand; each guide follows the same four-part structure:</p>
+  <ol class="steps">
+    <li><b>What this shows</b> — the quantity on screen, in one or two sentences.</li>
+    <li><b>How to read it</b> — the axes, marks, colours and threshold lines, with the engine's actual governed
+      values (band edges 5/10/15/25/35%, confidence thresholds 55/70, PSI 0.25, the RAROC hurdle, …).</li>
+    <li><b>The statistics behind it</b> — the underlying theory, stated plainly: WOE and log-odds additivity,
+      Platt/isotonic calibration and base-rate mismatch, reliability diagrams and the Brier score, ensemble
+      dispersion, Youden-baseline cost-shifted cutoffs, PSI, AUC/KS/Gini, economic capital and RAROC,
+      selection bias and reject inference.</li>
+    <li><b>What to look for</b> — the operator take-aways and the honest caveats (sample size, calibration
+      status, selection effects).</li>
+  </ol>
+  <p>The guides cover all ~26 analytics: the decision-view gauges, dials, waterfalls, WOE tables and dispersion
+  plots; the register donuts; the scheme-settings fee heatmaps and pricing-viability grid; programme exposure
+  and NPF tripwires; the cost, calibration, monitoring, dispersion, coverage, maintenance (incl. EBM shapes and
+  the ML/EBM promotion gate) and reject-inference tabs; the review pack; and the model registry. Values quoted
+  in a guide are the governed settings at the time of writing — the setting screens remain the source of truth.</p>
+</section>
+
+<!-- ============ 30 LEARNING RESOURCES ============ -->
+<section id="guide-learning">
+  <h2>30 · Learning resources <span class="anchor-id">#guide-learning</span></h2>
+  <p>The <b>📚 Learning</b> tab is a structured, browsable library of reference material for the app and its
+  statistical / credit-decisioning foundations. Items are grouped into logical <b>segments</b>; each carries a
+  two-line summary, a file-type tag and (for documents) a file size.</p>
+  <ol class="steps">
+    <li><b>Open an item.</b> Click any title. Documents served by the platform (PDF, HTML) open in an in-app
+      viewer; external links (for example NotebookLM explainers) open in a new browser tab.</li>
+    <li><b>Admin mode.</b> An administrator clicks <b>✎ Admin mode</b> to reveal controls: reorder items within a
+      segment (▲▼), <b>edit</b> a title / two-line summary / segment / type / link, or <b>remove</b> an item.</li>
+    <li><b>Add a resource (one at a time).</b> In the <b>➕ Add a resource</b> panel, choose <b>Web link</b> (paste a
+      URL) or <b>Upload a file</b> (stored in the library and served for in-browser viewing; type and size are
+      detected automatically). Give it a segment, title and two-line summary.</li>
+  </ol>
+  <p>The library is reference material, so it is shared across LIVE and TEST. When access control is enabled,
+  adding, editing, reordering and removing items require the <b>admin</b> role; viewing is always open.</p>
+</section>
+
+<!-- ============ 31 RAROC & PRICING VIABILITY ============ -->
+<section id="guide-raroc">
+  <h2>31 · RAROC &amp; pricing viability <span class="anchor-id">#guide-raroc</span></h2>
+  <p>RAROC (risk-adjusted return on capital) tests whether a guarantee earns the capital held against it.
+  It is shown per decision in <b>Expected guarantee economics</b> and drives the <b>Pricing viability grid</b>
+  on Scheme settings. Convention: the guarantee <b>fee is quoted on the financing amount (EAD)</b>, while
+  <b>loss, operating cost and capital fall on the covered exposure (coverage × EAD)</b>. EAD cancels — RAROC is a ratio.</p>
+
+  <h3>Formula</h3>
+  <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.7">
+    RAROC = (Fee income − Expected loss − Operating cost) ÷ Economic capital<br><br>
+    Fee income&nbsp;&nbsp;&nbsp;&nbsp;= fee% p.a. × EAD<br>
+    Expected loss&nbsp;&nbsp;= PD × LGD × Coverage × EAD<br>
+    Operating cost = OpexRate × Coverage × EAD<br><br>
+    Economic capital — the <b>higher</b> of the two bases (conservative):<br>
+    &nbsp;&nbsp;Regulatory&nbsp;&nbsp;&nbsp;EC_reg&nbsp;&nbsp;&nbsp;= CapitalFactor × Coverage × EAD<br>
+    &nbsp;&nbsp;Stress / UL&nbsp;&nbsp;EC_stress = (StressPD − PD) × Coverage × EAD × LGD<br>
+    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;StressPD&nbsp;&nbsp;= min(1, PD × StressMultiple)<br><br>
+    RAROC_reg&nbsp;&nbsp;&nbsp;= Net ÷ EC_reg&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;(Net = Fee income − Expected loss − Operating cost)<br>
+    RAROC_stress = Net ÷ EC_stress<br>
+    <b>Binding RAROC = min(RAROC_reg, RAROC_stress)</b> &nbsp;→ pass if ≥ MinRAROC hurdle
+  </div>
+
+  <h3>Fee required to clear the hurdle</h3>
+  <div style="background:#EFF6FF;border:1px solid #BFDBFE;border-radius:8px;padding:12px 14px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.7">
+    RequiredFee% = PD×Coverage×LGD + OpexRate×Coverage + MinRAROC × max( CapitalFactor×Coverage , (StressPD−PD)×Coverage×LGD )
+  </div>
+
+  <h3>Pricing viability grid</h3>
+  <p>For each PD × coverage cell:</p>
+  <ul>
+    <li><b>Breakeven fee = Coverage × PD × LGD</b> (the fee that just covers expected loss).</li>
+    <li>The cell is <b>viable</b> when <b>RequiredFee% ≤ the affordable fee budget</b>; <b>marginal</b> up to 1.3× the budget; otherwise <b>unviable</b>.</li>
+    <li>A <b>*</b> marks cells whose RequiredFee% also exceeds the scheme <b>fee cap</b>.</li>
+    <li><b>Max viable PD</b> per coverage = the highest PD that is still viable — the evidence-based eligible-PD ceiling.</li>
+  </ul>
+
+  <h3>Governed inputs (defaults; dual-control, Scheme settings → Capital &amp; return)</h3>
+  <table>
+    <thead><tr><th>Parameter</th><th>Symbol</th><th>Default</th></tr></thead>
+    <tbody>
+      <tr><td>Minimum RAROC hurdle</td><td>MinRAROC</td><td>15%</td></tr>
+      <tr><td>Economic capital factor (regulatory)</td><td>CapitalFactor</td><td>8%</td></tr>
+      <tr><td>Stress-PD multiple (UL basis)</td><td>StressMultiple</td><td>3.0×</td></tr>
+      <tr><td>Operating cost rate</td><td>OpexRate</td><td>0%</td></tr>
+      <tr><td>Affordable guarantee-fee budget</td><td>—</td><td>7% p.a.</td></tr>
+      <tr><td>Loss given default (net)</td><td>LGD</td><td>0.60</td></tr>
+    </tbody>
+  </table>
+  <p>All capital, LGD, opex and hurdle inputs are governed assumptions pending validation against realised
+  guarantee experience — the figures are indicative.</p>
+</section>
+
+<!-- ============ INDEX ============ -->
+<section id="guide-index">
+  <h2>Flowchart node index <span class="anchor-id">#guide-index</span></h2>
+  <p class="lead">Every node in the flowcharts is indexed. Use this table to look up a node code and jump to the
+  section that explains it.</p>
+  <table>
+    <tr><th>Node</th><th>Type</th><th>Meaning</th><th>Section</th></tr>
+    <tr><td>T1</td><td>Terminator</td><td>Application received from imSME</td><td><a href="#guide-flow">§3</a></td></tr>
+    <tr><td>P0</td><td>Process</td><td>Intake &amp; variable mapping</td><td><a href="#guide-assess">§4</a></td></tr>
+    <tr><td>G1</td><td>Decision</td><td>Eligibility / data-quality / fraud gate</td><td><a href="#guide-flow">§3</a></td></tr>
+    <tr><td>R1</td><td>Terminator</td><td>Deterministic reject (hard stop)</td><td><a href="#guide-flow">§3</a></td></tr>
+    <tr><td>S1</td><td>Process</td><td>Score applicable PD models</td><td><a href="#guide-flow">§3</a></td></tr>
+    <tr><td>D0</td><td>Decision</td><td>Any model scored?</td><td><a href="#guide-flow">§3</a></td></tr>
+    <tr><td>V1</td><td>Terminator</td><td>Refer — unable to score</td><td><a href="#guide-flow">§3</a></td></tr>
+    <tr><td>B1</td><td>Process</td><td>Produce bureau signal (CTOS/CBM)</td><td><a href="#guide-flow">§3</a></td></tr>
+    <tr><td>E1</td><td>Process</td><td>Ensemble combination</td><td><a href="#guide-flow">§3</a></td></tr>
+    <tr><td>E2 / E2a</td><td>Decision / Process</td><td>Overlay triggers &amp; conservative shift</td><td><a href="#guide-flow">§3</a></td></tr>
+    <tr><td>C1</td><td>Process</td><td>Apply cutoff ladder → lane</td><td><a href="#guide-config">§10</a></td></tr>
+    <tr><td>D2</td><td>Decision</td><td>Lane selection</td><td><a href="#guide-flow">§3</a></td></tr>
+    <tr><td>O1 / O2 / O3</td><td>Terminator</td><td>Accept / Refer / Reject outcomes</td><td><a href="#guide-decision">§5</a></td></tr>
+    <tr><td>D3</td><td>Decision</td><td>Automated reject enabled? (governed)</td><td><a href="#guide-governance">§11</a></td></tr>
+    <tr><td>P1–P4</td><td>Process / I-O</td><td>Review pack, assessment, outcome, audit</td><td><a href="#guide-review">§7</a></td></tr>
+    <tr><td>D4</td><td>Decision</td><td>Reviewer authority sufficient?</td><td><a href="#guide-review">§7</a></td></tr>
+    <tr><td>D5</td><td>Decision</td><td>All go-live gates acknowledged?</td><td><a href="#guide-governance">§11</a></td></tr>
+    <tr><td>D6</td><td>Decision</td><td>Approver ≠ author? (dual control)</td><td><a href="#guide-governance">§11</a></td></tr>
+  </table>
+</section>
+
+<!-- ============ GLOSSARY ============ -->
+<section id="guide-glossary" style="border-bottom:none">
+  <h2>Glossary <span class="anchor-id">#guide-glossary</span></h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>PD</td><td>Probability of default — the estimated chance a borrower becomes non-performing. Stored as a decimal, shown as a percentage.</td></tr>
+    <tr><td>WOE</td><td>Weight of Evidence — a risk-weighted transform of a variable band; higher WOE means higher risk in this engine.</td></tr>
+    <tr><td>Confidence</td><td>How much the estimate can be trusted given model strength, data quality, completeness, population fit and calibration. Not the same as PD.</td></tr>
+    <tr><td>Dispersion</td><td>How far the models' opinions differ; a contradiction is two models ≥3 risk bands apart.</td></tr>
+    <tr><td>Shadow model</td><td>A challenger that is scored and shown but carries zero decision weight until validated and promoted.</td></tr>
+    <tr><td>Cutoff</td><td>The PD level at which the engine changes treatment. It does not change the PD; it changes how the PD is used.</td></tr>
+    <tr><td>Override</td><td>A human decision that differs from the model recommendation; it alters treatment only, never the model's PD.</td></tr>
+  </table>
+</section>
+</main>
+</div>
+</body>
+</html>
